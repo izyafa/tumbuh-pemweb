@@ -543,5 +543,8 @@ class DatabaseSeeder extends Seeder
                 $video
             );
         }
+
+        // 4. Seed Real Posyandu Alparizi RW 15 Mangliawan Data
+        $this->call(PosyanduAlpariziSeeder::class);
     }
 }
