@@ -206,13 +206,13 @@
                 <span class="font-bold text-slate-800 uppercase tracking-wider text-[11px] block">Pedoman Batas Ambang Z-Score WHO:</span>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
                     <div class="p-2 rounded bg-rose-50 border border-rose-200 text-rose-800">
-                        <strong>&lt; -3.0 SD:</strong> Sangat Pendek / Gizi Buruk (Rujukan Dokter Spesialis)
+                        <strong>&lt; -3.0 SD / &gt; +3.0 SD:</strong> Bahaya (Sangat Pendek / Gizi Buruk / Obesitas)
                     </div>
                     <div class="p-2 rounded bg-amber-50 border border-amber-200 text-amber-800">
-                        <strong>-3.0 s/d &lt; -2.0 SD:</strong> Pendek / Kurus (Intervensi PMT & Protein Hewani)
+                        <strong>Waspada (-3 s/d -2 &amp; &gt; +1 SD):</strong> Pendek / Kurus / Gizi Lebih
                     </div>
                     <div class="p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
-                        <strong>-2.0 s/d +2.0 SD:</strong> Pertumbuhan Normal (Pertahankan Pola Asuh)
+                        <strong>-2.0 s/d +1.0 / +2.0 SD:</strong> Normal &amp; Gizi Baik (Pertahankan Pola Asuh)
                     </div>
                 </div>
             </div>
@@ -295,10 +295,10 @@ function growthCalculator() {
             });
         },
         getStatusCardClass(status) {
-            if (status === 'severely_stunted' || status === 'severely_wasted' || status === 'severely_underweight') {
+            if (status === 'severely_stunted' || status === 'severely_wasted' || status === 'severely_underweight' || status === 'obese') {
                 return 'border-rose-300 bg-rose-50/50 text-rose-900';
             }
-            if (status === 'stunted' || status === 'wasted' || status === 'underweight') {
+            if (status === 'stunted' || status === 'wasted' || status === 'underweight' || status === 'overweight' || status === 'risk_of_overweight') {
                 return 'border-amber-300 bg-amber-50/50 text-amber-900';
             }
             return 'border-emerald-200 bg-emerald-50/30 text-emerald-900';

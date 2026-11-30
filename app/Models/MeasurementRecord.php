@@ -67,8 +67,7 @@ class MeasurementRecord extends Model
     public function getBadgeClassAttribute(): string
     {
         return match ($this->stunting_status) {
-            'normal' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'tall' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            'normal', 'tall' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
             'stunted' => 'bg-amber-50 text-amber-700 border-amber-200',
             'severely_stunted' => 'bg-rose-50 text-rose-700 border-rose-200',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
@@ -103,10 +102,8 @@ class MeasurementRecord extends Model
     {
         return match ($this->wasting_status) {
             'normal' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'wasted' => 'bg-amber-50 text-amber-700 border-amber-200',
-            'severely_wasted' => 'bg-rose-50 text-rose-700 border-rose-200',
-            'risk_of_overweight' => 'bg-sky-50 text-sky-700 border-sky-200',
-            'overweight', 'obese' => 'bg-purple-50 text-purple-700 border-purple-200',
+            'wasted', 'risk_of_overweight', 'overweight' => 'bg-amber-50 text-amber-700 border-amber-200',
+            'severely_wasted', 'obese' => 'bg-rose-50 text-rose-700 border-rose-200',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
         };
     }

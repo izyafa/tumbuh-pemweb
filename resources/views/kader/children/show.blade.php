@@ -357,8 +357,8 @@
                                 <th class="py-2.5 px-3 text-right">LK / LiLA</th>
                                 <th class="py-2.5 px-3 text-center">Z-Score TB/U</th>
                                 <th class="py-2.5 px-3 text-center">Z-Score BB/U</th>
-                                <th class="py-2.5 px-3 text-center">Z-Score BB/TB</th>
-                                <th class="py-2.5 px-3">Status Stunting</th>
+                                <th class="py-2.5 px-3 text-center">Status Gizi (BB/TB)</th>
+                                <th class="py-2.5 px-3">Status Stunting (TB/U)</th>
                                 <th class="py-2.5 px-3">Tren BB</th>
                                 <th class="py-2.5 px-4 text-right">Aksi</th>
                             </tr>
@@ -459,6 +459,34 @@
                     </button>
                 </div>
 
+                <!-- Info Panduan Usia Kemenkes RI -->
+                <div class="p-3.5 bg-sky-50/50 border-b border-sky-100 text-xs">
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-sky-950 flex items-center space-x-1">
+                                <i data-lucide="info" class="w-3.5 h-3.5 text-sky-600"></i>
+                                <span>Panduan Kemenkes RI:</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white text-sky-800 border border-sky-200">
+                                Usia Saat Ini: {{ $child->age_in_months }} Bulan
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                            @if($child->age_in_months < 1)
+                                Saatnya pemberian vaksin awal: <strong>HB0 (&lt; 24 jam)</strong> dan <strong>BCG &amp; Polio 1</strong> (usia 1 bulan).
+                            @elseif($child->age_in_months <= 4)
+                                Fase Imunisasi Dasar aktif: <strong>DPT-HB-Hib (1-3)</strong>, <strong>Polio (2-4)</strong>, <strong>PCV (1-2)</strong>, <strong>IPV</strong>, dan <strong>Rotavirus</strong>.
+                            @elseif($child->age_in_months < 12)
+                                Lengkapi <strong>Campak-Rubela (MR 1)</strong> &amp; <strong>IPV 2</strong> pada usia 9 bulan untuk mencapai target <strong>Imunisasi Dasar Lengkap (IDL)</strong>.
+                            @elseif($child->age_in_months <= 24)
+                                Fase Booster Baduta: <strong>DPT-HB-Hib 4</strong> &amp; <strong>Campak-Rubela (MR 2)</strong> pada usia 18 bulan, plus Vitamin A Merah &amp; Obat Cacing.
+                            @else
+                                Fase Pemeliharaan: Rutin berikan <strong>Kapsul Vitamin A Merah</strong> (Februari &amp; Agustus) dan <strong>Obat Cacing</strong> tiap 6 bulan sekali di Posyandu.
+                            @endif
+                        </p>
+                    </div>
+                </div>
+
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
@@ -479,8 +507,7 @@
                                     <td class="py-2.5 px-3 text-center text-slate-400 font-mono text-[11px]">{{ $immunizationRecords->firstItem() + $idx }}</td>
                                     <td class="py-2.5 px-4 font-bold text-slate-900">{{ $im->vaccine_name }}</td>
                                     <td class="py-2.5 px-3">
-                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border
-                                            {{ $im->category === 'vitamin_a' ? 'bg-amber-50 text-amber-800 border-amber-200' : ($im->category === 'obat_cacing' ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-sky-50 text-sky-800 border-sky-200') }}">
+                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border {{ $im->category_badge_class }}">
                                             {{ $im->category_label }}
                                         </span>
                                     </td>
@@ -540,50 +567,111 @@
                 </button>
             </div>
 
-            <form action="{{ route('kader.children.immunizations.store', $child->id) }}" method="POST" class="space-y-4 text-xs" x-data="{ vacCategory: 'imunisasi_dasar', vacName: '' }">
+            <form action="{{ route('kader.children.immunizations.store', $child->id) }}" method="POST" class="space-y-4 text-xs" 
+                  x-data="{ 
+                      vacCategory: 'imunisasi_dasar',
+                      selectedVac: '',
+                      openVac: false,
+                      vaccineLists: {
+                          'imunisasi_dasar': [
+                              'HB0 (Hepatitis B)',
+                              'BCG',
+                              'Polio 1 (Tetes)',
+                              'DPT-HB-Hib 1',
+                              'Polio 2 (Tetes)',
+                              'PCV 1',
+                              'Rotavirus 1',
+                              'DPT-HB-Hib 2',
+                              'Polio 3 (Tetes)',
+                              'PCV 2',
+                              'Rotavirus 2',
+                              'DPT-HB-Hib 3',
+                              'Polio 4 (Tetes)',
+                              'IPV 1 (Polio Suntik)',
+                              'Rotavirus 3',
+                              'Campak-Rubela (MR 1)',
+                              'IPV 2 (Polio Suntik)'
+                          ],
+                          'imunisasi_lanjutan': [
+                              'DPT-HB-Hib 4 (Booster Baduta)',
+                              'Campak-Rubela (MR 2 Booster)',
+                              'PCV 3 (Booster 12 Bln)'
+                          ],
+                          'vitamin_a': [
+                              'Vitamin A Biru (100.000 IU, 6-11 Bln)',
+                              'Vitamin A Merah (200.000 IU, 12-59 Bln)'
+                          ],
+                          'obat_cacing': [
+                              'Obat Cacing Albendazole 400mg'
+                          ]
+                      },
+                      get currentList() {
+                          return this.vaccineLists[this.vacCategory] || [];
+                      },
+                      selectItem(item) {
+                          this.selectedVac = item;
+                          this.openVac = false;
+                      },
+                      onCategoryChange() {
+                          this.selectedVac = '';
+                          this.openVac = false;
+                      }
+                  }">
                 @csrf
 
                 <!-- Kategori -->
                 <div>
                     <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Kategori Pelayanan</label>
-                    <select name="category" x-model="vacCategory" required
+                    <select name="category" x-model="vacCategory" @change="onCategoryChange()" required
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-600">
-                        <option value="imunisasi_dasar">Imunisasi Dasar / Lanjutan</option>
-                        <option value="vitamin_a">Suplementasi Vitamin A (Bulan Vit A)</option>
-                        <option value="obat_cacing">Pemberian Obat Cacing (Albendazole)</option>
+                        <option value="imunisasi_dasar">Imunisasi Dasar (Usia 0–11 Bulan)</option>
+                        <option value="imunisasi_lanjutan">Imunisasi Lanjutan / Booster (Usia 18–24 Bulan)</option>
+                        <option value="vitamin_a">Suplementasi Vitamin A (Bulan Feb / Agt)</option>
+                        <option value="obat_cacing">Pemberian Obat Cacing (Mulai Usia 1 Thn)</option>
                     </select>
                 </div>
 
-                <!-- Nama Vaksin & Quick Presets -->
-                <div>
+                <!-- Nama Vaksin & Dropdown Scrollable -->
+                <div class="relative" @click.away="openVac = false">
                     <label class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Nama Vaksin / Suplemen</label>
-                    <input type="text" name="vaccine_name" x-model="vacName" required
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs focus:outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-600"
-                           placeholder="Contoh: DPT-HB-Hib 1, Campak-Rubela, Vitamin A Biru">
+                    
+                    <!-- Trigger Button -->
+                    <button type="button" 
+                            @click="openVac = !openVac"
+                            class="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs text-left focus:outline-none focus:border-sky-600 focus:ring-1 focus:ring-sky-600 transition shadow-2xs cursor-pointer">
+                        <span x-text="selectedVac || '-- Pilih Nama Vaksin / Dosis --'" 
+                              :class="selectedVac ? 'text-slate-900 font-medium' : 'text-slate-400'"></span>
+                        <svg class="w-4 h-4 text-slate-400 transition-transform shrink-0 ml-1" :class="openVac ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
 
-                    <!-- Quick buttons -->
-                    <div class="flex flex-wrap gap-1 mt-2">
-                        <template x-if="vacCategory === 'imunisasi_dasar'">
-                            <div class="flex flex-wrap gap-1">
-                                <button type="button" @click="vacName = 'HB0 (Hepatitis B)'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">HB0</button>
-                                <button type="button" @click="vacName = 'BCG'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">BCG</button>
-                                <button type="button" @click="vacName = 'Polio 1'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">Polio 1</button>
-                                <button type="button" @click="vacName = 'DPT-HB-Hib 1'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">DPT 1</button>
-                                <button type="button" @click="vacName = 'PCV 1'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">PCV 1</button>
-                                <button type="button" @click="vacName = 'IPV (Polio Suntik)'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">IPV</button>
-                                <button type="button" @click="vacName = 'Campak-Rubela (MR)'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-[10px] text-slate-600 cursor-pointer">Campak MR</button>
-                            </div>
-                        </template>
-                        <template x-if="vacCategory === 'vitamin_a'">
-                            <div class="flex flex-wrap gap-1">
-                                <button type="button" @click="vacName = 'Vitamin A Biru (100.000 IU, 6-11 Bln)'" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-[10px] text-amber-800 cursor-pointer">Vit A Biru (6-11 bln)</button>
-                                <button type="button" @click="vacName = 'Vitamin A Merah (200.000 IU, 12-59 Bln)'" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-[10px] text-amber-800 cursor-pointer">Vit A Merah (12-59 bln)</button>
-                            </div>
-                        </template>
-                        <template x-if="vacCategory === 'obat_cacing'">
-                            <div class="flex flex-wrap gap-1">
-                                <button type="button" @click="vacName = 'Obat Cacing Albendazole 400mg'" class="px-2 py-0.5 rounded bg-purple-50 hover:bg-purple-100 text-[10px] text-purple-800 cursor-pointer">Albendazole</button>
-                            </div>
+                    <!-- Hidden input for native browser form submission & validation -->
+                    <input type="text" 
+                           name="vaccine_name" 
+                           :value="selectedVac" 
+                           required 
+                           class="sr-only" 
+                           tabindex="-1"
+                           oninvalid="this.setCustomValidity('Silakan pilih nama vaksin terlebih dahulu')"
+                           oninput="this.setCustomValidity('')">
+
+                    <!-- Floating Scrollable Menu (Max Height 44 dengan internal scroll) -->
+                    <div x-show="openVac" 
+                         x-cloak
+                         x-transition:enter="transition ease-out duration-100"
+                         x-transition:enter-start="opacity-0 translate-y-1"
+                         x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-75"
+                         x-transition:leave-start="opacity-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 translate-y-1"
+                         class="absolute z-50 mt-1 w-full bg-white border border-slate-200 rounded-lg shadow-xl py-1 max-h-44 overflow-y-auto text-xs divide-y divide-slate-100">
+                        <template x-for="item in currentList" :key="item">
+                            <button type="button" 
+                                    @click="selectItem(item)"
+                                    class="w-full text-left px-3 py-2 hover:bg-sky-50 hover:text-sky-900 flex items-center justify-between transition cursor-pointer"
+                                    :class="selectedVac === item ? 'bg-sky-50/80 font-bold text-sky-900' : 'text-slate-700'">
+                                <span x-text="item"></span>
+                                <svg x-show="selectedVac === item" class="w-3.5 h-3.5 text-sky-600 shrink-0 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </button>
                         </template>
                     </div>
                 </div>

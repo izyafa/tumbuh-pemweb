@@ -252,8 +252,7 @@
                                         @endif
                                     </td>
                                     <td class="py-2.5 px-3">
-                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border
-                                            {{ $im->category === 'vitamin_a' ? 'bg-amber-50 text-amber-800 border-amber-200' : ($im->category === 'obat_cacing' ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-sky-50 text-sky-800 border-sky-200') }}">
+                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border {{ $im->category_badge_class }}">
                                             {{ $im->category_label }}
                                         </span>
                                     </td>

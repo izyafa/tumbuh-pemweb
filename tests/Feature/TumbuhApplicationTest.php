@@ -327,6 +327,36 @@ class TumbuhApplicationTest extends TestCase
         ]);
     }
 
+    public function test_kader_can_record_imunisasi_lanjutan_booster(): void
+    {
+        $kader = User::where('role', 'kader')->first();
+        $child = Child::first();
+
+        $storeResponse = $this->actingAs($kader)->post(route('kader.children.immunizations.store', $child->id), [
+            'vaccine_name' => 'DPT-HB-Hib 4 (Booster Baduta)',
+            'category' => 'imunisasi_lanjutan',
+            'administered_date' => Carbon::today()->toDateString(),
+            'batch_number' => 'BOOSTER-TEST-01',
+            'notes' => 'Pemberian imunisasi lanjutan usia 18 bulan.',
+        ]);
+
+        $storeResponse->assertRedirect();
+        $this->assertDatabaseHas('immunization_records', [
+            'child_id' => $child->id,
+            'vaccine_name' => 'DPT-HB-Hib 4 (Booster Baduta)',
+            'category' => 'imunisasi_lanjutan',
+        ]);
+
+        $record = ImmunizationRecord::where('child_id', $child->id)
+            ->where('batch_number', 'BOOSTER-TEST-01')
+            ->first();
+
+        $this->assertEquals('Imunisasi Lanjutan / Booster', $record->category_label);
+        $this->assertStringContainsString('indigo', $record->category_badge_class);
+
+        $record->delete();
+    }
+
     public function test_admin_videos_renders_visual_quiz_builder_interface(): void
     {
         $admin = User::where('role', 'admin')->first();

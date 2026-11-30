@@ -270,26 +270,21 @@ class WhoGrowthService
         $tbBadgeClass = match ($tbResult['status']) {
             'severely_stunted' => 'bg-rose-50 text-rose-700 border-rose-200',
             'stunted' => 'bg-amber-50 text-amber-700 border-amber-200',
-            'normal' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'tall' => 'bg-sky-50 text-sky-700 border-sky-200',
+            'normal', 'tall' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
         };
 
         $bbtbBadgeClass = match ($bbtbResult['status']) {
-            'severely_wasted' => 'bg-rose-50 text-rose-700 border-rose-200',
-            'wasted' => 'bg-amber-50 text-amber-700 border-amber-200',
+            'severely_wasted', 'obese' => 'bg-rose-50 text-rose-700 border-rose-200',
+            'wasted', 'overweight', 'risk_of_overweight' => 'bg-amber-50 text-amber-700 border-amber-200',
             'normal' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'risk_of_overweight' => 'bg-sky-50 text-sky-700 border-sky-200',
-            'overweight' => 'bg-amber-50 text-amber-700 border-amber-200',
-            'obese' => 'bg-rose-50 text-rose-700 border-rose-200 font-bold',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
         };
 
         $bbBadgeClass = match ($bbResult['status']) {
             'severely_underweight' => 'bg-rose-50 text-rose-700 border-rose-200',
-            'underweight' => 'bg-amber-50 text-amber-700 border-amber-200',
+            'underweight', 'risk_of_overweight' => 'bg-amber-50 text-amber-700 border-amber-200',
             'normal' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'risk_of_overweight' => 'bg-sky-50 text-sky-700 border-sky-200',
             default => 'bg-slate-50 text-slate-700 border-slate-200',
         };
 

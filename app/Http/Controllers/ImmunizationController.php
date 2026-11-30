@@ -19,7 +19,7 @@ class ImmunizationController extends Controller
 
         $validated = $request->validate([
             'vaccine_name' => ['required', 'string', 'max:150'],
-            'category' => ['required', 'in:imunisasi_dasar,vitamin_a,obat_cacing'],
+            'category' => ['required', 'in:imunisasi_dasar,imunisasi_lanjutan,vitamin_a,obat_cacing'],
             'administered_date' => ['required', 'date', 'before_or_equal:today'],
             'batch_number' => ['nullable', 'string', 'max:50'],
             'notes' => ['nullable', 'string', 'max:500'],

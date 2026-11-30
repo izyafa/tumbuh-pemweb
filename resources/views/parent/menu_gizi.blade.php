@@ -37,11 +37,11 @@
                     <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-left shadow-2xs space-y-1.5">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border {{ $latestMeasurement->wasting_badge_class }}">
-                                <span class="w-1.5 h-1.5 rounded-full {{ $latestMeasurement->wasting_status === 'normal' ? 'bg-emerald-500' : 'bg-amber-500' }}"></span>
+                                <span class="w-1.5 h-1.5 rounded-full {{ in_array($latestMeasurement->wasting_status, ['severely_wasted', 'obese']) ? 'bg-rose-500' : ($latestMeasurement->wasting_status === 'normal' ? 'bg-emerald-500' : 'bg-amber-500') }}"></span>
                                 <span>{{ $latestMeasurement->wasting_status_label }}</span>
                             </span>
                             <span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border {{ $latestMeasurement->badge_class }}">
-                                <span class="w-1.5 h-1.5 rounded-full {{ $latestMeasurement->stunting_status === 'normal' || $latestMeasurement->stunting_status === 'tall' ? 'bg-emerald-500' : 'bg-amber-500' }}"></span>
+                                <span class="w-1.5 h-1.5 rounded-full {{ $latestMeasurement->stunting_status === 'severely_stunted' ? 'bg-rose-500' : ($latestMeasurement->stunting_status === 'stunted' ? 'bg-amber-500' : 'bg-emerald-500') }}"></span>
                                 <span>{{ $latestMeasurement->stunting_status_label === 'Normal' ? 'Tinggi Normal' : $latestMeasurement->stunting_status_label }}</span>
                             </span>
                         </div>
