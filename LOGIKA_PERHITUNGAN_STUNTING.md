@@ -134,7 +134,7 @@ $$\text{Berat Sekarang} \le \text{Berat Bulan Lalu}$$
 ```mermaid
 flowchart LR
     A[Penimbangan Bulan N-1] --> B{Bulan N: BB Naik?}
-    B -->|Ya: Mengikuti Pita KMS| C[🟢 Tumbuh Adekuat]
+    B -->|Ya: Mengikuti Pita KMS| C[🟢 Tumbuh Normal (Naik)]
     B -->|Tidak: BB Sama / Turun| D[🟡 Indikator 2T Terpicu]
     D --> E[Fase Weight Faltering]
     E --> F[Risiko Stunting & Wasting dalam 30-60 Hari]

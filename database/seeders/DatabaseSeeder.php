@@ -449,7 +449,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Deteksi Dini Weight Faltering: Selamatkan Anak dari Stunting',
                 'category' => 'MPASI 6-23 Bln',
                 'youtube_url' => 'https://www.youtube.com/watch?v=ItNQjPn3OGQ',
-                'summary' => "• Weight faltering (kenaikan berat badan tidak adekuat atau kurva KMS melandai) adalah sinyal awal sebelum anak jatuh ke kondisi stunting klinis.\n• Deteksi dini di Posyandu dengan penimbangan rutin setiap bulan memungkinkan intervensi gizi sebelum tinggi badan terhambat.\n• Segera evaluasi aturan pemberian makan (feeding rules), atasi infeksi penyerta, dan tingkatkan asupan kalori serta protein hewani.",
+                'summary' => "• Weight faltering (kenaikan berat badan tidak cukup/melambat atau kurva KMS melandai) adalah sinyal awal sebelum anak jatuh ke kondisi stunting klinis.\n• Deteksi dini di Posyandu dengan penimbangan rutin setiap bulan memungkinkan intervensi gizi sebelum tinggi badan terhambat.\n• Segera evaluasi aturan pemberian makan (feeding rules), atasi infeksi penyerta, dan tingkatkan asupan kalori serta protein hewani.",
                 'quiz_data' => [
                     [
                         'question' => 'Apa yang dimaksud dengan kondisi Weight Faltering pada pemantauan tumbuh kembang balita?',

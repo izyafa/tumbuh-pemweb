@@ -163,12 +163,17 @@
                                 </td>
                                 <td class="py-2.5 px-3">
                                     @if($latest && $latest->is_weight_stagnant)
-                                        <span class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                        <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
                                             <i data-lucide="arrow-down-right" class="w-3 h-3"></i>
                                             <span>2T (Stagnan)</span>
                                         </span>
+                                    @elseif($latest)
+                                        <span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <i data-lucide="trending-up" class="w-3 h-3"></i>
+                                            <span>Normal</span>
+                                        </span>
                                     @else
-                                        <span class="text-emerald-700 text-[11px]">Normal</span>
+                                        <span class="text-slate-400">-</span>
                                     @endif
                                 </td>
                                 <td class="py-2.5 px-4 text-right">

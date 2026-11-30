@@ -46,17 +46,26 @@ class ParentPortalController extends Controller
             $childWeightPoints[$age] = (float) $rec->weight;
         }
 
+        // Calculate weight difference from previous measurement
+        $recordsAsc = $child->measurementRecords;
+        $recordsCount = $recordsAsc->count();
+        $previousMeasurement = $recordsCount >= 2 ? $recordsAsc[$recordsCount - 2] : null;
+        $weightDiffGram = null;
+        if ($latestMeasurement && $previousMeasurement) {
+            $weightDiffGram = (int) round(((float) $latestMeasurement->weight - (float) $previousMeasurement->weight) * 1000);
+        }
+
         // WhatsApp Share Text
         $publicUrl = route('parent.portal', ['token' => $child->public_token]);
         $waText = "Halo! Berikut hasil pemantauan gizi & tumbuh kembang ananda *{$child->full_name}* di Posyandu:\n\n";
         if ($latestMeasurement) {
             $tgl = $latestMeasurement->measurement_date->translatedFormat('d F Y');
-            $waText .= "📅 Tanggal: {$tgl}\n";
-            $waText .= "👶 Usia: {$latestMeasurement->age_in_months} Bulan\n";
-            $waText .= "⚖️ Berat Badan: {$latestMeasurement->weight} kg\n";
-            $waText .= "📏 Tinggi Badan: {$latestMeasurement->height} cm\n";
-            $waText .= "📊 Status Pertumbuhan: {$latestMeasurement->stunting_status_label}\n";
-            $waText .= "📈 Tren Kenaikan BB: " . ($latestMeasurement->is_weight_stagnant ? '⚠️ Perlu Perhatian (BB Stagnan)' : '✅ Kenaikan Baik') . "\n\n";
+            $waText .= "Tanggal: {$tgl}\n";
+            $waText .= "Usia: {$latestMeasurement->age_in_months} Bulan\n";
+            $waText .= "Berat Badan: {$latestMeasurement->weight} kg\n";
+            $waText .= "Tinggi Badan: {$latestMeasurement->height} cm\n";
+            $waText .= "Status Pertumbuhan: {$latestMeasurement->stunting_status_label}\n";
+            $waText .= "Tren Kenaikan BB: " . ($latestMeasurement->is_weight_stagnant ? 'Perlu Perhatian (BB Stagnan)' : 'Kenaikan Baik (Normal)') . "\n\n";
         }
         $waText .= "Lihat grafik digital KMS & panduan menu gizi harian secara lengkap di:\n{$publicUrl}\n\n";
         $waText .= "Diberdayakan oleh Platform Tumbuh — Kolaborasi Posyandu";
@@ -66,6 +75,8 @@ class ParentPortalController extends Controller
         return view('parent.portal', compact(
             'child',
             'latestMeasurement',
+            'previousMeasurement',
+            'weightDiffGram',
             'latestConsultation',
             'tbuCurves',
             'bbuCurves',
