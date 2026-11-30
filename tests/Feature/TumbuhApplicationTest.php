@@ -183,10 +183,24 @@ class TumbuhApplicationTest extends TestCase
         $response->assertRedirect(route('kader.dashboard'));
         $this->assertEquals($initialCount + 1, MeasurementRecord::count());
 
-        $latest = MeasurementRecord::orderBy('created_at', 'desc')->first();
+        $this->assertDatabaseHas('measurement_records', [
+            'child_id' => $child->id,
+            'weight' => 10.5,
+            'height' => 80.0,
+            'head_circum' => 47.0,
+            'arm_circum' => 15.0,
+            'notes' => 'Pemeriksaan rutin uji coba.',
+        ]);
+
+        $latest = MeasurementRecord::where('child_id', $child->id)
+            ->where('notes', 'Pemeriksaan rutin uji coba.')
+            ->first();
+        $this->assertNotNull($latest);
         $this->assertEquals($child->id, $latest->child_id);
         $this->assertEquals(10.5, $latest->weight);
         $this->assertEquals(80.0, $latest->height);
+
+        $latest->delete();
     }
 
     public function test_tumbuh_academy_listing(): void
