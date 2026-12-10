@@ -26,50 +26,86 @@
             <div class="w-full xl:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 shrink-0">
                 @php
                     $monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                    $monthShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
                     $selectedYear = (int) substr($selectedMonth, 0, 4);
                     $selectedMonthNum = (int) substr($selectedMonth, 5, 2);
                     $currentYear = (int) now()->year;
+                    $currentMonth = (int) now()->month;
                 @endphp
                 <form method="GET" action="{{ route('kader.reports.index') }}" class="flex items-center space-x-2 shrink-0" id="report-month-form"
                       x-data="{
                           open: false,
-                          selectedMonth: {{ $selectedMonthNum }},
+                          month: {{ $selectedMonthNum }},
+                          selYear: {{ $selectedYear }},
+                          viewYear: {{ $selectedYear }},
                           monthNames: {{ Js::from($monthNames) }},
-                          selectMonth(mm) {
-                              this.selectedMonth = mm;
+                          monthShort: {{ Js::from($monthShort) }},
+                          minYear: 2023,
+                          maxYear: {{ $currentYear + 1 }},
+                          curYear: {{ $currentYear }},
+                          curMonth: {{ $currentMonth }},
+                          get label() { return this.monthNames[this.month - 1] + ' ' + this.selYear; },
+                          toggle() { this.open = !this.open; if (this.open) this.viewYear = this.selYear; },
+                          pick(mm) {
                               this.open = false;
-                              const year = document.getElementById('month-year').value;
-                              document.getElementById('month').value = year + '-' + String(mm).padStart(2, '0');
+                              document.getElementById('month').value = this.viewYear + '-' + String(mm).padStart(2, '0');
                               document.getElementById('report-month-form').submit();
-                          }
+                          },
+                          thisMonth() {
+                              this.open = false;
+                              document.getElementById('month').value = this.curYear + '-' + String(this.curMonth).padStart(2, '0');
+                              document.getElementById('report-month-form').submit();
+                          },
+                          clearMonth() {
+                              this.open = false;
+                              document.getElementById('month').removeAttribute('name');
+                              document.getElementById('report-month-form').submit();
+                          },
+                          prevYear() { if (this.viewYear > this.minYear) this.viewYear--; },
+                          nextYear() { if (this.viewYear < this.maxYear) this.viewYear++; }
                       }">
                     <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 shrink-0 whitespace-nowrap">
                         Bulan:
                     </label>
                     <input type="hidden" name="month" id="month" value="{{ $selectedMonth }}">
-                    <div class="relative flex items-center gap-1.5 shrink-0">
-                        <div class="relative">
-                            <button type="button" @click="open = !open" @click.outside="open = false"
-                                    class="relative pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 cursor-pointer shadow-2xs whitespace-nowrap">
-                                <span x-text="monthNames[selectedMonth - 1]">{{ $monthNames[$selectedMonthNum - 1] }}</span>
-                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500"></i>
-                            </button>
-                            <div x-show="open" x-cloak x-transition.opacity
-                                 class="absolute z-20 mt-1 left-0 min-w-full max-h-[150px] overflow-y-auto rounded-lg border border-slate-300 bg-white shadow-lg py-1">
-                                <template x-for="(name, idx) in monthNames" :key="idx">
-                                    <button type="button" @click="selectMonth(idx + 1)"
-                                            class="w-full text-left px-3 py-1.5 text-xs whitespace-nowrap hover:bg-lime-50 transition"
-                                            :class="selectedMonth === idx + 1 ? 'bg-lime-100 font-semibold text-lime-800' : 'text-slate-700'"
+                    <div class="relative shrink-0" @click.outside="open = false">
+                        <button type="button" @click="toggle()"
+                                class="relative flex items-center pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 cursor-pointer shadow-2xs whitespace-nowrap min-w-[150px]">
+                            <span x-text="label">{{ $monthNames[$selectedMonthNum - 1] }} {{ $selectedYear }}</span>
+                            <i data-lucide="calendar-days" class="w-4 h-4 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500"></i>
+                        </button>
+                        <div x-show="open" x-cloak x-transition.opacity
+                             class="absolute z-20 mt-1 right-0 w-64 rounded-lg border border-slate-300 bg-white shadow-lg overflow-hidden">
+                            <!-- Header Tahun -->
+                            <div class="grid grid-cols-3 items-center bg-slate-100 border-b border-slate-200 px-2 py-1.5">
+                                <div></div>
+                                <span class="text-xs font-semibold text-slate-700 tabular-nums text-center" x-text="viewYear"></span>
+                                <div class="flex items-center justify-end gap-0.5">
+                                    <button type="button" @click="prevYear()" :disabled="viewYear <= minYear"
+                                            class="p-0.5 rounded hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
+                                        <i data-lucide="chevron-left" class="w-4 h-4 text-slate-600"></i>
+                                    </button>
+                                    <button type="button" @click="nextYear()" :disabled="viewYear >= maxYear"
+                                            class="p-0.5 rounded hover:bg-slate-200 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">
+                                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Grid Bulan 4 x 3 -->
+                            <div class="grid grid-cols-4 gap-1 p-2">
+                                <template x-for="(name, idx) in monthShort" :key="idx">
+                                    <button type="button" @click="pick(idx + 1)"
+                                            class="py-1.5 text-xs rounded text-center transition"
+                                            :class="(month === idx + 1 && viewYear === selYear) ? 'bg-lime-600 text-white font-bold ring-1 ring-slate-900' : 'text-slate-700 hover:bg-slate-100'"
                                             x-text="name"></button>
                                 </template>
                             </div>
+                            <!-- Footer Aksi -->
+                            <div class="flex items-center justify-between border-t border-slate-200 px-2 py-1.5">
+                                <button type="button" @click="clearMonth()" class="text-xs font-medium text-lime-700 hover:underline cursor-pointer">Hapus</button>
+                                <button type="button" @click="thisMonth()" class="text-xs font-medium text-lime-700 hover:underline cursor-pointer">Bulan ini</button>
+                            </div>
                         </div>
-                        <select id="month-year"
-                                class="pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 shrink-0 cursor-pointer shadow-2xs">
-                            @for($y = 2023; $y <= $currentYear + 1; $y++)
-                                <option value="{{ $y }}" {{ $selectedYear === $y ? 'selected' : '' }}>{{ $y }}</option>
-                            @endfor
-                        </select>
                     </div>
                 </form>
 
@@ -281,19 +317,3 @@
 
 </div>
 @endsection
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const form = document.getElementById('report-month-form');
-        if (!form) return;
-        const yearSelect = document.getElementById('month-year');
-        const hidden = document.getElementById('month');
-        yearSelect.addEventListener('change', function () {
-            const month = hidden.value.slice(5, 7);
-            hidden.value = yearSelect.value + '-' + month;
-            form.submit();
-        });
-    });
-</script>
-@endpush
