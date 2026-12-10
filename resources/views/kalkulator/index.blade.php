@@ -4,7 +4,7 @@
 @section('page_title', 'Kalkulator Gizi & Deteksi Dini Stunting')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 py-6 space-y-6" x-data="growthCalculator()">
+<div class="max-w-4xl mx-auto @guest px-4 @endguest py-4 sm:py-6 space-y-5 sm:space-y-6" x-data="growthCalculator()">
 
     <!-- Header Card -->
     <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-sm">
@@ -62,9 +62,9 @@
                         <input type="number" min="0" max="60" step="1" x-model.number="ageInMonths"
                                @input.debounce.300ms="calculate()"
                                :class="{'border-rose-400 focus:border-rose-500 focus:ring-rose-500': ageInMonths !== '' && ageInMonths !== null && (ageInMonths < 0 || ageInMonths > 60)}"
-                               class="w-full px-3 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
+                               class="w-full pl-3 pr-14 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
                                placeholder="Contoh: 14">
-                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium">Bulan</span>
+                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium pointer-events-none">Bulan</span>
                     </div>
                     <p class="text-[10px] text-slate-400 mt-0.5">Rentang usia balita standar WHO: 0 hingga 60 bulan (5 tahun).</p>
                     <p x-show="ageInMonths !== '' && ageInMonths !== null && (ageInMonths < 0 || ageInMonths > 60)" x-cloak class="text-[10px] text-rose-500 mt-0.5 font-medium">Usia harus antara 0 hingga 60 bulan.</p>
@@ -77,9 +77,9 @@
                         <input type="number" step="0.1" min="30" max="150" x-model.number="height"
                                @input.debounce.300ms="calculate()"
                                :class="{'border-rose-400 focus:border-rose-500 focus:ring-rose-500': height !== '' && height !== null && (height < 30 || height > 150)}"
-                               class="w-full px-3 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
+                               class="w-full pl-3 pr-10 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
                                placeholder="Contoh: 75.5">
-                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium">cm</span>
+                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium pointer-events-none">cm</span>
                     </div>
                     <p class="text-[10px] text-slate-400 mt-0.5">Usia &lt; 2 thn diukur telentang (PB), &ge; 2 thn diukur berdiri (TB).</p>
                     <p x-show="height !== '' && height !== null && (height < 30 || height > 150)" x-cloak class="text-[10px] text-rose-500 mt-0.5 font-medium">Tinggi badan harus antara 30 hingga 150 cm.</p>
@@ -92,9 +92,9 @@
                         <input type="number" step="0.05" min="1" max="50" x-model.number="weight"
                                @input.debounce.300ms="calculate()"
                                :class="{'border-rose-400 focus:border-rose-500 focus:ring-rose-500': weight !== '' && weight !== null && (weight < 1 || weight > 50)}"
-                               class="w-full px-3 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
+                               class="w-full pl-3 pr-10 py-2 rounded-md border border-slate-300 text-sm font-mono text-slate-900 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 tabular-nums"
                                placeholder="Contoh: 9.8">
-                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium">kg</span>
+                        <span class="absolute right-3 top-2.5 text-xs text-slate-400 font-medium pointer-events-none">kg</span>
                     </div>
                     <p x-show="weight !== '' && weight !== null && (weight < 1 || weight > 50)" x-cloak class="text-[10px] text-rose-500 mt-0.5 font-medium">Berat badan harus antara 1 hingga 50 kg.</p>
                 </div>

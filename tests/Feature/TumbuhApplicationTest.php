@@ -28,8 +28,9 @@ class TumbuhApplicationTest extends TestCase
         $response->assertDontSee('name="remember"', false);
         $response->assertSee('showPassword', false);
         $response->assertSee('data-lucide="eye"', false);
-        $response->assertSee('kader1@tumbuh.id');
-        $response->assertSee('admin@tumbuh.id');
+        $response->assertDontSee('kader1@tumbuh.id');
+        $response->assertDontSee('admin@tumbuh.id');
+        $response->assertDontSee('Akun Demo');
     }
 
     public function test_guest_is_redirected_to_login(): void
@@ -81,8 +82,8 @@ class TumbuhApplicationTest extends TestCase
         $response = $this->get(route('parent.portal', ['token' => $child->public_token]));
         $response->assertStatus(200);
         $response->assertSee($child->full_name);
-        $response->assertSee('Grafik Digital KMS Balita');
-        $response->assertSee('Bagikan ke WhatsApp Keluarga');
+        $response->assertSee('Grafik Pertumbuhan KMS');
+        $response->assertSee('Bagikan ke WhatsApp');
     }
 
     public function test_parent_can_generate_ai_consultation_without_login(): void
@@ -736,6 +737,35 @@ class TumbuhApplicationTest extends TestCase
         } finally {
             $child->delete();
         }
+    }
+
+    public function test_responsive_layout_elements_render_across_portals(): void
+    {
+        $kader = User::where('role', 'kader')->first();
+        $admin = User::where('role', 'admin')->first();
+        $child = Child::first();
+
+        // Guest layout mobile drawer (excluded on login)
+        $calcResponse = $this->get(route('kalkulator.index'));
+        $calcResponse->assertStatus(200);
+        $calcResponse->assertSee('mobileMenu', false);
+        $calcResponse->assertSee('aria-label="Menu navigasi"', false);
+
+        // Parent portal mobile card layout & scrollable tabs
+        $portalResponse = $this->get(route('parent.portal', ['token' => $child->public_token]));
+        $portalResponse->assertStatus(200);
+        $portalResponse->assertSee('no-scrollbar', false);
+
+        // Kader batch measurement responsive table-to-card grid
+        $batchResponse = $this->actingAs($kader)->get(route('kader.measurements.batch'));
+        $batchResponse->assertStatus(200);
+        $batchResponse->assertSee('lg:table-row', false);
+
+        // Admin videos responsive card & table view
+        $videosResponse = $this->actingAs($admin)->get(route('admin.videos'));
+        $videosResponse->assertStatus(200);
+        $videosResponse->assertSee('lg:hidden', false);
+        $videosResponse->assertSee('hidden lg:block', false);
     }
 }
 

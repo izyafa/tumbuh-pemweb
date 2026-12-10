@@ -13,22 +13,22 @@
                 <h2 class="text-sm font-semibold text-slate-800">Daftar Rekam Medis Anak</h2>
                 <p class="text-xs text-slate-500">Pencarian, pemantauan kurva pertumbuhan, dan akses token orang tua.</p>
             </div>
-            <div class="flex items-center space-x-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('kader.measurements.batch') }}" 
-                   class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition">
-                    <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                   class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition">
+                    <i data-lucide="scale" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Input Batch</span>
                 </a>
                 <a href="{{ route('kader.children.create') }}" 
-                   class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                   class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Daftarkan Balita</span>
                 </a>
             </div>
         </div>
 
         <!-- Search & Filter Form -->
-        <form method="GET" action="{{ route('kader.children.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
+        <form method="GET" action="{{ route('kader.children.index') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
             <div class="sm:col-span-2">
                 <div class="relative flex items-center">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -66,9 +66,74 @@
         </form>
     </div>
 
-    <!-- Children Table -->
+    <!-- Children Table & Mobile Cards -->
     <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($children as $child)
+                @php $latest = $child->latestMeasurement; @endphp
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <a href="{{ route('kader.children.show', $child->id) }}" class="font-bold text-sm text-slate-900 hover:text-lime-700 hover:underline block truncate">
+                                {{ $child->full_name }}
+                            </a>
+                            <div class="text-[11px] text-slate-500 font-mono">
+                                {{ $child->nik }} • {{ $child->gender_label }} ({{ $latest ? $latest->age_in_months : $child->age_in_months }} Bln)
+                            </div>
+                        </div>
+                        <a href="{{ route('kader.children.edit', $child->id) }}"
+                           class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition shrink-0" title="Edit Biodata">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div>
+                            <span class="font-medium text-slate-800">{{ $child->parent_name }}</span>
+                            <span class="text-slate-400 font-mono ml-1">{{ $child->parent_phone }}</span>
+                        </div>
+                        <div class="font-mono font-semibold text-slate-900">
+                            {{ $latest ? number_format($latest->height, 1) . ' cm • ' . number_format($latest->weight, 2) . ' kg' : 'Belum diukur' }}
+                        </div>
+                    </div>
+
+                    @if($latest)
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border {{ $latest->wasting_badge_class }}">
+                                {{ $latest->wasting_status_label }}
+                            </span>
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border {{ $latest->badge_class }}">
+                                {{ $latest->stunting_status_label }}
+                            </span>
+                        </div>
+                    @endif
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <a href="{{ route('parent.portal', ['token' => $child->public_token]) }}" target="_blank"
+                           class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-md text-xs font-medium border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+                            <span>Pantau</span>
+                        </a>
+                        <a href="{{ route('kader.children.show', $child->id) }}"
+                           class="inline-flex items-center justify-center px-3 py-2 rounded-md text-xs font-semibold bg-lime-50 text-lime-800 border border-lime-200 hover:bg-lime-100 transition">
+                            KMS Digital
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="py-12 px-4 text-center text-slate-400">
+                    <i data-lucide="user-x" class="w-8 h-8 mx-auto text-slate-300 mb-2"></i>
+                    <p class="text-sm">Tidak ditemukan data balita yang cocok.</p>
+                    <a href="{{ route('kader.children.create') }}" class="mt-2 inline-block text-xs text-lime-700 font-semibold hover:underline">
+                        + Daftarkan balita baru sekarang
+                    </a>
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
                     <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -174,7 +239,7 @@
         </div>
 
         @if($children->hasPages())
-            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50/50">
+            <div class="px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50/50">
                 {{ $children->links() }}
             </div>
         @endif

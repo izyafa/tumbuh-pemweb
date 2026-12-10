@@ -6,24 +6,13 @@
 <div class="relative w-full min-h-[calc(100vh-130px)] flex flex-col justify-center"
      x-data="{
          showPassword: false,
-         selectedRole: 'kader',
-         submitting: false,
-         selectAccount(role, email, pass) {
-             this.selectedRole = role;
-             const emailInput = document.getElementById('email');
-             const passInput = document.getElementById('password');
-             if (emailInput && passInput) {
-                 emailInput.value = email;
-                 passInput.value = pass;
-                 emailInput.focus();
-             }
-         }
+         submitting: false
      }">
 
     <!-- Full-Bleed Two-Tone Background: Menempel langsung ke navbar & footer tanpa border luar -->
     <div class="absolute inset-0 flex flex-col pointer-events-none" aria-hidden="true">
         <!-- Top Half (Lime-700) Full-Width: Menempel langsung di bawah navbar -->
-        <div class="h-[52%] min-h-[300px] bg-lime-700 relative overflow-hidden">
+        <div class="h-[270px] sm:h-[300px] lg:h-[52%] lg:min-h-[300px] bg-lime-700 relative overflow-hidden">
             <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full border border-white/10 pointer-events-none"></div>
             <div class="absolute -right-36 -top-36 w-[32rem] h-[32rem] rounded-full border border-white/5 pointer-events-none"></div>
         </div>
@@ -32,65 +21,26 @@
     </div>
 
     <!-- Foreground Content Layer: Terpusat secara proporsional di dalam container lebar -->
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 my-auto">
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12 my-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            <!-- Sisi Kiri (lg:col-span-7): Brand Info di Atas & Akun Demo di Bawah -->
-            <div class="lg:col-span-7 flex flex-col justify-between py-2">
+            <!-- Sisi Kiri (lg:col-span-7): Brand Info -->
+            <div class="lg:col-span-7 flex flex-col justify-between py-2 lg:self-start">
                 
                 <!-- Kiri Atas: Menempel di area hijau penuh -->
                 <div class="text-white">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-lime-100 text-xs font-medium mb-4">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-lime-300"></i>
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-lime-100 text-[11px] sm:text-xs font-medium mb-3 sm:mb-4">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-lime-300 shrink-0"></i>
                         <span>Standar Antropometri Kemenkes RI & WHO 2006</span>
                     </div>
 
                     <div class="max-w-lg">
-                        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
                             Masuk ke Portal Tumbuh
                         </h1>
-                        <p class="mt-3 text-base text-lime-50/90 leading-relaxed">
+                        <p class="mt-2.5 sm:mt-3 text-sm sm:text-base text-lime-50/90 leading-relaxed">
                             Sistem terintegrasi pencatatan balita, otomatisasi kurva KMS digital, dan kalkulasi Z-Score WHO 2006 untuk kader Posyandu.
                         </p>
-                    </div>
-                </div>
-
-                <!-- Kiri Bawah: Menempel di area terang penuh (Login As Profiles) dengan Spasi Nyaman -->
-                <div class="mt-16 sm:mt-24 lg:mt-32 pt-6">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-3.5">
-                        Masuk sebagai (Akun Demo):
-                    </span>
-
-                    <div class="flex flex-wrap gap-3">
-                        <!-- Profile Card 1: Kader Posyandu -->
-                        <button type="button"
-                                @click="selectAccount('kader', 'kader1@tumbuh.id', 'password')"
-                                :class="selectedRole === 'kader' ? 'border-lime-600 ring-2 ring-lime-600/30 bg-white shadow-md' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs'"
-                                class="w-40 p-3.5 rounded-2xl border text-center transition duration-150 cursor-pointer group">
-                            <div class="w-12 h-12 rounded-full bg-lime-100 text-lime-800 font-bold flex items-center justify-center text-sm mx-auto mb-2 border border-lime-200 group-hover:scale-105 transition">
-                                KP
-                            </div>
-                            <span class="font-bold text-xs text-slate-900 block truncate">Ibu Siti Rahma</span>
-                            <span class="text-[11px] text-slate-500 block truncate mt-0.5">Kader Posyandu</span>
-                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-lime-100 text-lime-700 mt-1.5">
-                                Aktif
-                            </span>
-                        </button>
-
-                        <!-- Profile Card 2: Admin Puskesmas -->
-                        <button type="button"
-                                @click="selectAccount('admin', 'admin@tumbuh.id', 'password')"
-                                :class="selectedRole === 'admin' ? 'border-lime-600 ring-2 ring-lime-600/30 bg-white shadow-md' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs'"
-                                class="w-40 p-3.5 rounded-2xl border text-center transition duration-150 cursor-pointer group">
-                            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm mx-auto mb-2 border border-emerald-200 group-hover:scale-105 transition">
-                                DR
-                            </div>
-                            <span class="font-bold text-xs text-slate-900 block truncate">dr. Hendra</span>
-                            <span class="text-[11px] text-slate-500 block truncate mt-0.5">Admin Puskesmas</span>
-                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 mt-1.5">
-                                Aktif
-                            </span>
-                        </button>
                     </div>
                 </div>
 
@@ -98,14 +48,14 @@
 
             <!-- Sisi Kanan (lg:col-span-5): SATU-SATUNYA KOTAK MENGAMBANG (THE FLOATING FORM CARD) -->
             <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-900/15 p-7 sm:p-9 relative">
+                <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-900/15 p-5 sm:p-8 lg:p-9 relative">
                     
                     <!-- Header Form -->
-                    <div class="mb-6">
+                    <div class="mb-5 sm:mb-6">
                         <span class="text-xs font-bold text-lime-700 uppercase tracking-wider block mb-1">
                             Selamat Datang di TUMBUH
                         </span>
-                        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                             Masuk
                         </h2>
                         <p class="text-xs text-slate-500 mt-1">
@@ -146,8 +96,8 @@
                                    required 
                                    autocomplete="email" 
                                    autofocus
-                                   value="{{ old('email', 'kader1@tumbuh.id') }}"
-                                   placeholder="kader1@tumbuh.id"
+                                   value="{{ old('email') }}"
+                                   placeholder="nama@email.com"
                                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-lime-600 focus:ring-2 focus:ring-lime-600/20 transition duration-150">
                             @error('email')
                                 <p class="mt-1.5 text-xs text-rose-600 flex items-center space-x-1">
@@ -163,9 +113,6 @@
                                 <label for="password" class="block text-xs font-semibold text-slate-700">
                                     Kata Sandi
                                 </label>
-                                <span class="text-[11px] text-slate-400">
-                                    Default: <code class="bg-slate-100 text-slate-700 px-1 py-0.5 rounded text-[10px] font-mono">password</code>
-                                </span>
                             </div>
                             <div class="relative">
                                 <input :type="showPassword ? 'text' : 'password'" 
@@ -173,7 +120,6 @@
                                        id="password" 
                                        required 
                                        autocomplete="current-password"
-                                       value="password"
                                        placeholder="Masukkan kata sandi"
                                        class="w-full px-3.5 pr-10 py-2.5 text-sm rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-lime-600 focus:ring-2 focus:ring-lime-600/20 transition duration-150">
                                 <button type="button" 

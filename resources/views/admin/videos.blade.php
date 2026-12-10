@@ -23,15 +23,15 @@
                 Kelola materi literasi gizi, video edukasi YouTube, dan kuis pemahaman mandiri untuk kader dan keluarga balita.
             </p>
         </div>
-        <div class="flex items-center space-x-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
             <a href="{{ route('edukasi.index') }}" target="_blank"
-               class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition cursor-pointer">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+               class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition cursor-pointer">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>Lihat Katalog Academy</span>
             </a>
             <button type="button" @click="openCreateModal()"
-                    class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>Tambah Modul Video</span>
             </button>
         </div>
@@ -39,9 +39,9 @@
 
     <!-- Search & Filter Card -->
     <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm space-y-3">
-        <form method="GET" action="{{ route('admin.videos') }}" class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <form method="GET" action="{{ route('admin.videos') }}" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <!-- Search Keyword Input with Cari Button -->
-            <div class="flex items-center flex-1 min-w-[220px]">
+            <div class="flex items-center flex-1 min-w-0">
                 <div class="relative w-full">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                         <i data-lucide="search" class="w-4 h-4"></i>
@@ -63,9 +63,9 @@
             </div>
 
             <!-- Filters Group -->
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2">
                 <!-- Category Select -->
-                <div class="w-44">
+                <div class="w-full lg:w-44">
                     <select name="category" onchange="this.form.submit()"
                             class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 transition cursor-pointer">
                         @foreach($categories as $cat)
@@ -77,7 +77,7 @@
                 </div>
 
                 <!-- Quiz Status Filter -->
-                <div class="w-40">
+                <div class="w-full lg:w-40">
                     <select name="quiz_status" onchange="this.form.submit()"
                             class="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-700 focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 transition cursor-pointer">
                         <option value="all" {{ $quizStatus === 'all' ? 'selected' : '' }}>Semua Kuis</option>
@@ -111,9 +111,95 @@
         </div>
     </div>
 
-    <!-- Video Modules Table (Optimized 1-Screen Width, No Horizontal Scroll) -->
+    <!-- Video Modules Table & Mobile Cards -->
     <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile / Tablet Card List -->
+        <div class="lg:hidden divide-y divide-slate-100">
+            @forelse($videos as $vid)
+                @php
+                    $quizCount = !empty($vid->quiz_data) && is_array($vid->quiz_data) ? count($vid->quiz_data) : 0;
+                @endphp
+                <div class="p-4 space-y-3 text-xs">
+                    <div class="flex items-start space-x-3">
+                        <div class="relative w-20 h-14 rounded overflow-hidden bg-slate-100 shrink-0 border border-slate-200 shadow-2xs">
+                            <img src="{{ $vid->youtube_thumbnail_url }}" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <a href="{{ route('edukasi.show', $vid->id) }}" target="_blank" class="font-bold text-slate-900 hover:text-lime-700 line-clamp-2 leading-snug">
+                                {{ $vid->title }}
+                            </a>
+                            <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{{ $vid->summary }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-lime-50 text-lime-800 border border-lime-200">
+                                {{ $vid->category }}
+                            </span>
+                            @if($quizCount > 0)
+                                <button type="button" @click="openQuickQuizPreview(@js($vid))"
+                                        class="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+                                    <i data-lucide="help-circle" class="w-3 h-3 shrink-0"></i>
+                                    <span>{{ $quizCount }} Soal</span>
+                                </button>
+                            @else
+                                <span class="text-slate-400 text-[10px] italic">Tanpa kuis</span>
+                            @endif
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-400">{{ $vid->created_at->format('d/m/Y') }}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <a href="{{ $vid->youtube_url }}" target="_blank" class="text-lime-700 hover:underline inline-flex items-center space-x-1 font-medium">
+                            <i data-lucide="youtube" class="w-3.5 h-3.5 text-rose-600 shrink-0"></i>
+                            <span>Tonton YouTube</span>
+                        </a>
+                        <div class="inline-flex items-center space-x-2">
+                            <button type="button" @click="openEditModal(@js($vid))"
+                                    class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-medium cursor-pointer">
+                                <i data-lucide="edit-2" class="w-3 h-3"></i>
+                                <span>Edit</span>
+                            </button>
+                            <form action="{{ route('admin.videos.destroy', $vid->id) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button"
+                                        onclick="confirmDelete(this, {
+                                            title: 'Hapus Modul Video Edukasi',
+                                            message: 'Apakah Anda yakin ingin menghapus modul video edukasi ini beserta seluruh soal kuisnya? Data yang dihapus tidak dapat dipulihkan.',
+                                            itemDetail: '{{ addslashes($vid->title) }} ({{ $vid->category }})',
+                                            confirmText: 'Ya, Hapus Video'
+                                        })"
+                                        class="p-1.5 rounded border border-slate-200 text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Hapus Modul">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="py-12 px-4 text-center text-slate-400">
+                    @if($search || ($selectedCategory && $selectedCategory !== 'Semua Kategori') || ($quizStatus && $quizStatus !== 'all'))
+                        <i data-lucide="search-x" class="w-8 h-8 mx-auto text-slate-300 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-700">Tidak ada modul video yang sesuai filter.</p>
+                        <a href="{{ route('admin.videos') }}" class="inline-flex items-center space-x-1 mt-3 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Reset Semua Filter</span>
+                        </a>
+                    @else
+                        <i data-lucide="video-off" class="w-8 h-8 mx-auto text-slate-300 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-700">Belum ada modul edukasi ditambahkan.</p>
+                        <button type="button" @click="openCreateModal()" class="mt-2 text-xs text-lime-700 font-semibold hover:underline cursor-pointer">
+                            + Tambah modul pertama sekarang
+                        </button>
+                    @endif
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden lg:block overflow-x-auto">
             <table class="w-full text-left text-xs table-fixed">
                 <thead>
                     <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -225,7 +311,7 @@
         </div>
 
         @if($videos->hasPages())
-            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50/50">
+            <div class="px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50/50">
                 {{ $videos->links() }}
             </div>
         @endif
@@ -244,7 +330,7 @@
              @keydown.escape.window="closeFormModal()"
              @click.self="closeFormModal()">
 
-            <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden"
+            <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[90vh] sm:max-h-[85vh] flex flex-col overflow-hidden"
                  x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 scale-95 translate-y-2"
                  x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -254,8 +340,8 @@
                  @click.stop>
             
                     <!-- Modal Header -->
-                    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
-                        <div class="flex items-center space-x-3">
+                    <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
+                        <div class="flex items-center space-x-3 min-w-0">
                             <div class="w-9 h-9 rounded-xl bg-lime-100 text-lime-800 flex items-center justify-center font-bold text-sm shadow-2xs shrink-0">
                                 <svg class="w-4 h-4 shrink-0" x-show="!isEdit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect width="18" height="18" x="3" y="3" rx="2"/>
@@ -265,12 +351,12 @@
                                     <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
                                 </svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-slate-900 tracking-tight" x-text="isEdit ? 'Edit Modul Video Edukasi' : 'Tambah Modul Video Edukasi'"></h3>
-                                <p class="text-[11px] text-slate-500">Kelola konten video YouTube posyandu dan evaluasi kuis mandiri.</p>
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-bold text-slate-900 tracking-tight truncate" x-text="isEdit ? 'Edit Modul Video Edukasi' : 'Tambah Modul Video Edukasi'"></h3>
+                                <p class="text-[11px] text-slate-500 truncate">Kelola konten video YouTube posyandu dan evaluasi kuis mandiri.</p>
                             </div>
                         </div>
-                        <button type="button" @click="closeFormModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer" title="Tutup">
+                        <button type="button" @click="closeFormModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer shrink-0" title="Tutup">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M18 6 6 18M6 6l12 12"/>
                             </svg>
@@ -278,11 +364,11 @@
                     </div>
 
                     <!-- Segmented Navigation Bar -->
-                    <div class="px-6 py-2.5 bg-slate-50 border-b border-slate-200 shrink-0 flex items-center justify-between gap-3">
-                        <div class="inline-flex p-1 bg-slate-200/70 rounded-xl space-x-1">
+                    <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 shrink-0 flex items-center justify-between gap-3">
+                        <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-slate-200/70 rounded-xl gap-1">
                             <button type="button" 
                                     @click="activeModalTab = 'video'"
-                                    class="py-1.5 px-3.5 rounded-lg text-xs font-semibold flex items-center space-x-2 transition cursor-pointer"
+                                    class="py-1.5 px-2.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center space-x-1.5 sm:space-x-2 transition cursor-pointer"
                                     :class="activeModalTab === 'video' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'">
                                 <svg class="w-3.5 h-3.5 shrink-0" :class="activeModalTab === 'video' ? 'text-lime-600' : 'text-slate-400'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="m22 8-6 4 6 4V8ZM2 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/>
@@ -291,14 +377,14 @@
                             </button>
                             <button type="button" 
                                     @click="activeModalTab = 'quiz'"
-                                    class="py-1.5 px-3.5 rounded-lg text-xs font-semibold flex items-center space-x-2 transition cursor-pointer"
+                                    class="py-1.5 px-2.5 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center space-x-1.5 sm:space-x-2 transition cursor-pointer"
                                     :class="activeModalTab === 'quiz' ? 'bg-white text-slate-900 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'">
                                 <svg class="w-3.5 h-3.5 shrink-0" :class="activeModalTab === 'quiz' ? 'text-lime-600' : 'text-slate-400'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="10"/>
                                     <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>
                                 </svg>
-                                <span>2. Kuis Pemahaman</span>
-                                <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-bold"
+                                <span>2. Kuis</span>
+                                <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold"
                                       :class="quizzes.length > 0 ? (activeModalTab === 'quiz' ? 'bg-lime-100 text-lime-800' : 'bg-lime-200/80 text-lime-900') : 'bg-slate-300 text-slate-600'"
                                       x-text="quizzes.length"></span>
                             </button>
@@ -310,7 +396,7 @@
                     </div>
 
                     <!-- Modal Body (Scrollable) -->
-                    <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                    <div class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
 
                         <!-- Validation Error Alert -->
                         <div x-show="validationError" x-cloak
@@ -401,7 +487,7 @@
                                 </div>
 
                                 <!-- Lanjut ke Tab Kuis Card -->
-                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div class="flex items-center space-x-2.5">
                                         <div class="w-7 h-7 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center shrink-0">
                                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -577,7 +663,7 @@
 
                                                                 <input type="text" x-model="q.options[oIndex]" required
                                                                        :placeholder="'Tuliskan opsi ' + String.fromCharCode(65 + oIndex) + '...'"
-                                                                       class="flex-1 px-2.5 py-1 text-xs rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 placeholder:text-slate-400">
+                                                                       class="min-w-0 flex-1 px-2.5 py-1 text-xs rounded-md border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 placeholder:text-slate-400">
 
                                                                 <template x-if="q.correct_index === oIndex">
                                                                     <span class="hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
@@ -725,25 +811,25 @@
                     </div>
 
                     <!-- Modal Footer -->
-                    <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
-                        <div class="flex items-center space-x-2 text-xs text-slate-500">
+                    <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                        <div class="flex items-center justify-center sm:justify-start space-x-2 text-xs text-slate-500">
                             <span class="font-medium" x-text="formData.category"></span>
                             <span>•</span>
                             <span class="font-mono" x-text="quizzes.length + ' Soal Kuis'"></span>
                         </div>
-                        <div class="flex items-center space-x-2">
+                        <div class="grid grid-cols-2 sm:flex items-center gap-2">
                             <button type="button" @click="closeFormModal()"
-                                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 hover:border-slate-400 text-slate-700 text-xs font-semibold transition cursor-pointer shadow-2xs">
+                                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 hover:border-slate-400 text-slate-700 text-xs font-semibold transition cursor-pointer shadow-2xs text-center">
                                 Batal
                             </button>
                             <button type="button" @click="submitForm()"
-                                    class="inline-flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                                    class="inline-flex items-center justify-center space-x-1.5 px-4 sm:px-5 py-2 rounded-xl bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
                                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
                                     <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
                                     <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
                                 </svg>
-                                <span x-text="isEdit ? 'Simpan Perubahan' : 'Simpan Modul'"></span>
+                                <span x-text="isEdit ? 'Simpan' : 'Simpan Modul'"></span>
                             </button>
                         </div>
                     </div>
@@ -765,7 +851,7 @@
              @keydown.escape.window="showQuickQuizModal = false"
              @click.self="showQuickQuizModal = false">
 
-            <div class="relative bg-white rounded-xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 space-y-4"
+            <div class="relative bg-white rounded-xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col p-4 sm:p-6 space-y-4"
                  x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 scale-95"
                  x-transition:enter-end="opacity-100 scale-100"

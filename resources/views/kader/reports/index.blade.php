@@ -23,53 +23,90 @@
             </div>
 
             <!-- Month Selector & Export Buttons (Clean & Aligned) -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
-                <form method="GET" action="{{ route('kader.reports.index') }}" class="flex items-center space-x-2 shrink-0">
-                    <label for="month" class="text-xs font-semibold uppercase tracking-wider text-slate-600 shrink-0 whitespace-nowrap">
+            <div class="w-full xl:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 shrink-0">
+                @php
+                    $monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                    $selectedYear = (int) substr($selectedMonth, 0, 4);
+                    $selectedMonthNum = (int) substr($selectedMonth, 5, 2);
+                    $currentYear = (int) now()->year;
+                @endphp
+                <form method="GET" action="{{ route('kader.reports.index') }}" class="flex items-center space-x-2 shrink-0" id="report-month-form"
+                      x-data="{
+                          open: false,
+                          selectedMonth: {{ $selectedMonthNum }},
+                          monthNames: {{ Js::from($monthNames) }},
+                          selectMonth(mm) {
+                              this.selectedMonth = mm;
+                              this.open = false;
+                              const year = document.getElementById('month-year').value;
+                              document.getElementById('month').value = year + '-' + String(mm).padStart(2, '0');
+                              document.getElementById('report-month-form').submit();
+                          }
+                      }">
+                    <label class="text-xs font-semibold uppercase tracking-wider text-slate-600 shrink-0 whitespace-nowrap">
                         Bulan:
                     </label>
-                    <div class="calendar-input-wrapper relative flex items-center shrink-0">
-                        <input type="month" name="month" id="month" value="{{ $selectedMonth }}" onchange="this.form.submit()"
-                               onclick="this.showPicker && this.showPicker()"
-                               class="w-[150px] sm:w-[160px] pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 shrink-0 cursor-pointer shadow-2xs">
-                        <div class="absolute right-2.5 pointer-events-none text-slate-500 flex items-center justify-center">
-                            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                    <input type="hidden" name="month" id="month" value="{{ $selectedMonth }}">
+                    <div class="relative flex items-center gap-1.5 shrink-0">
+                        <div class="relative">
+                            <button type="button" @click="open = !open" @click.outside="open = false"
+                                    class="relative pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 cursor-pointer shadow-2xs whitespace-nowrap">
+                                <span x-text="monthNames[selectedMonth - 1]">{{ $monthNames[$selectedMonthNum - 1] }}</span>
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500"></i>
+                            </button>
+                            <div x-show="open" x-cloak x-transition.opacity
+                                 class="absolute z-20 mt-1 left-0 min-w-full max-h-[150px] overflow-y-auto rounded-lg border border-slate-300 bg-white shadow-lg py-1">
+                                <template x-for="(name, idx) in monthNames" :key="idx">
+                                    <button type="button" @click="selectMonth(idx + 1)"
+                                            class="w-full text-left px-3 py-1.5 text-xs whitespace-nowrap hover:bg-lime-50 transition"
+                                            :class="selectedMonth === idx + 1 ? 'bg-lime-100 font-semibold text-lime-800' : 'text-slate-700'"
+                                            x-text="name"></button>
+                                </template>
+                            </div>
                         </div>
+                        <select id="month-year"
+                                class="pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 bg-white focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 shrink-0 cursor-pointer shadow-2xs">
+                            @for($y = 2023; $y <= $currentYear + 1; $y++)
+                                <option value="{{ $y }}" {{ $selectedYear === $y ? 'selected' : '' }}>{{ $y }}</option>
+                            @endfor
+                        </select>
                     </div>
                 </form>
 
-                <a href="{{ route('kader.reports.export-csv', ['month' => $selectedMonth]) }}"
-                   class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap shrink-0 transition">
-                    <i data-lucide="sheet" class="w-4 h-4 shrink-0"></i>
-                    <span>Unduh Excel (.CSV)</span>
-                </a>
+                <div class="grid grid-cols-2 sm:flex items-center gap-2">
+                    <a href="{{ route('kader.reports.export-csv', ['month' => $selectedMonth]) }}"
+                       class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap shrink-0 transition">
+                        <i data-lucide="sheet" class="w-4 h-4 shrink-0"></i>
+                        <span>Unduh CSV</span>
+                    </a>
 
-                <a href="{{ route('kader.reports.print', ['month' => $selectedMonth]) }}" target="_blank"
-                   class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs whitespace-nowrap shrink-0 transition">
-                    <i data-lucide="printer" class="w-4 h-4 text-slate-500 shrink-0"></i>
-                    <span>Cetak PDF</span>
-                </a>
+                    <a href="{{ route('kader.reports.print', ['month' => $selectedMonth]) }}" target="_blank"
+                       class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs whitespace-nowrap shrink-0 transition">
+                        <i data-lucide="printer" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                        <span>Cetak PDF</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- SKDN Key Performance Indicators (Grid 4) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Sasaran (S) -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Sasaran Balita (S)</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold text-slate-900 tabular-nums">{{ $totalChildren }}</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">{{ $totalChildren }}</span>
                 <span class="text-xs text-slate-500">anak terdaftar</span>
             </div>
             <p class="text-[10px] text-slate-400 mt-1.5">Memiliki KMS: {{ $totalWithKms }} (100%)</p>
         </div>
 
         <!-- Ditimbang (D) & Cakupan D/S -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Balita Ditimbang (D)</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold text-lime-700 tabular-nums">{{ $totalMeasured }}</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold text-lime-700 tabular-nums">{{ $totalMeasured }}</span>
                 <span class="text-xs font-semibold text-lime-800">D/S: {{ $dsCoverage }}%</span>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
@@ -78,20 +115,20 @@
         </div>
 
         <!-- Naik BB (N) & Keberhasilan N/D -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Naik Berat Badan (N)</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold text-emerald-700 tabular-nums">{{ $totalWeightGain }}</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold text-emerald-700 tabular-nums">{{ $totalWeightGain }}</span>
                 <span class="text-xs font-semibold text-emerald-800">N/D: {{ $ndSuccess }}%</span>
             </div>
             <p class="text-[10px] text-amber-600 mt-1.5 font-medium">BB Stagnan (2T): {{ $totalStagnant }} anak</p>
         </div>
 
         <!-- Stunting Rate -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Prevalensi Stunting</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold text-rose-600 tabular-nums">{{ $stuntingRate }}%</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold text-rose-600 tabular-nums">{{ $stuntingRate }}%</span>
                 <span class="text-xs text-slate-600">({{ $stuntedCount }} kasus)</span>
             </div>
             <p class="text-[10px] text-rose-700 mt-1.5 font-medium">Sangat Pendek: {{ $severelyStuntedCount }} anak</p>
@@ -100,14 +137,14 @@
 
     <!-- Monthly Detailed Measurement Table -->
     <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
-            <div class="flex items-center space-x-2">
-                <i data-lucide="clipboard-list" class="w-4 h-4 text-slate-600"></i>
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50">
+            <div class="flex items-center space-x-2 min-w-0">
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-slate-600 shrink-0"></i>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
                     Daftar Hasil Penimbangan Periode {{ $monthCarbon->translatedFormat('F Y') }}
                 </h3>
             </div>
-            <span class="text-xs text-slate-500 font-mono">{{ $records->total() }} catatan</span>
+            <span class="text-xs text-slate-500 font-mono shrink-0">{{ $records->total() }} catatan</span>
         </div>
 
         @if($records->isEmpty())
@@ -117,7 +154,48 @@
                 <p class="text-xs mt-1">Pilih bulan sebelumnya atau lakukan input penimbangan batch untuk bulan ini.</p>
             </div>
         @else
-            <div class="overflow-x-auto">
+            <!-- Mobile Card List -->
+            <div class="md:hidden divide-y divide-slate-100">
+                @foreach($records as $index => $rec)
+                    <div class="p-4 space-y-2.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <a href="{{ route('kader.children.show', $rec->child_id) }}" class="font-bold text-slate-900 hover:text-lime-700 hover:underline block truncate">
+                                    {{ $records->firstItem() + $index }}. {{ $rec->child->full_name }}
+                                </a>
+                                <div class="text-[11px] text-slate-500 font-mono">
+                                    {{ $rec->measurement_date->format('d/m/Y') }} • {{ $rec->age_in_months }} bln ({{ $rec->child->gender === 'male' ? 'L' : 'P' }})
+                                </div>
+                            </div>
+                            <a href="{{ route('kader.children.show', $rec->child_id) }}"
+                               class="px-2.5 py-1 rounded bg-lime-50 border border-lime-200 text-lime-800 font-semibold shrink-0">
+                                KMS &rarr;
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2 rounded border border-slate-100 font-mono text-[11px]">
+                            <div><span class="text-slate-400">TB:</span> <strong>{{ number_format($rec->height, 1) }}</strong></div>
+                            <div><span class="text-slate-400">BB:</span> <strong>{{ number_format($rec->weight, 2) }}</strong></div>
+                            <div><span class="text-slate-400">Z:</span> <strong class="{{ $rec->zscore_tb_u < -3 ? 'text-rose-600' : ($rec->zscore_tb_u < -2 ? 'text-amber-600' : 'text-slate-700') }}">{{ $rec->zscore_tb_u > 0 ? '+' : '' }}{{ number_format($rec->zscore_tb_u, 2) }}</strong></div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border {{ $rec->badge_class }}">
+                                    {{ $rec->stunting_status_label }}
+                                </span>
+                                @if($rec->is_weight_stagnant)
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">2T (Stagnan)</span>
+                                @else
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">N (Naik)</span>
+                                @endif
+                            </div>
+                            <span class="text-[11px] text-slate-500">{{ $rec->child->parent_name }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -203,3 +281,19 @@
 
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('report-month-form');
+        if (!form) return;
+        const yearSelect = document.getElementById('month-year');
+        const hidden = document.getElementById('month');
+        yearSelect.addEventListener('change', function () {
+            const month = hidden.value.slice(5, 7);
+            hidden.value = yearSelect.value + '-' + month;
+            form.submit();
+        });
+    });
+</script>
+@endpush

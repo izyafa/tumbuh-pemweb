@@ -16,13 +16,13 @@
 <body class="bg-slate-100 text-slate-800 p-4 sm:p-8 font-sans">
 
     <!-- Action Bar (Hidden on Print) -->
-    <div class="max-w-4xl mx-auto mb-6 p-4 bg-white border border-slate-200 rounded-lg shadow-sm flex items-center justify-between no-print">
+    <div class="max-w-4xl mx-auto mb-6 p-4 bg-white border border-slate-200 rounded-lg shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <div class="flex items-center space-x-2">
-            <span class="w-3 h-3 rounded-full bg-lime-600"></span>
+            <span class="w-3 h-3 rounded-full bg-lime-600 shrink-0"></span>
             <span class="font-bold text-sm text-slate-800">Pratinjau Cetak Kartu KMS Digital</span>
         </div>
         <div class="flex items-center space-x-2">
-            <button onclick="window.print()" class="px-4 py-2 bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs rounded-md shadow-sm transition flex items-center space-x-1.5 cursor-pointer">
+            <button onclick="window.print()" class="flex-1 sm:flex-initial px-4 py-2 bg-lime-600 hover:bg-lime-700 text-white font-bold text-xs rounded-md shadow-sm transition flex items-center justify-center space-x-1.5 cursor-pointer">
                 <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
                 <span>Cetak / Simpan PDF</span>
             </button>
@@ -33,18 +33,18 @@
     </div>
 
     <!-- Official KMS Sheet -->
-    <div class="max-w-4xl mx-auto bg-white p-8 border border-slate-200 shadow-sm rounded-lg print:shadow-none print:border-none print:p-0 space-y-6">
+    <div class="max-w-4xl mx-auto bg-white p-4 sm:p-8 border border-slate-200 shadow-sm rounded-lg print:shadow-none print:border-none print:p-0 space-y-6">
 
         <!-- Kop Header -->
-        <div class="border-b-2 border-slate-900 pb-3 flex items-center justify-between">
+        <div class="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row print:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center space-x-3">
                 <img src="{{ asset('images/logo-tumbuh-clean.png') }}" alt="Logo Tumbuh" class="w-11 h-11 object-contain shrink-0">
                 <div>
                     <h1 class="text-xs font-bold uppercase tracking-wider text-slate-600">Kementerian Kesehatan RI • Posyandu Terpadu</h1>
-                    <h2 class="text-lg font-black uppercase tracking-tight text-slate-900">Kartu Menuju Sehat (KMS) Digital & Imunisasi</h2>
+                    <h2 class="text-base sm:text-lg font-black uppercase tracking-tight text-slate-900">Kartu Menuju Sehat (KMS) Digital & Imunisasi</h2>
                 </div>
             </div>
-            <div class="text-right text-[11px] text-slate-500 font-mono">
+            <div class="text-left sm:text-right print:text-right text-[11px] text-slate-500 font-mono shrink-0">
                 <div>Dokumen Resmi</div>
                 <div class="font-bold text-slate-800">Standar WHO Anthro 2006</div>
             </div>
@@ -97,7 +97,7 @@
 
         <!-- Ringkasan Status Klinis Terakhir -->
         @if($latestMeasurement)
-        <div class="p-3.5 rounded-md border text-xs flex items-center justify-between {{ $latestMeasurement->badge_class }}">
+        <div class="p-3.5 rounded-md border text-xs flex flex-col sm:flex-row print:flex-row sm:items-center justify-between gap-2 {{ $latestMeasurement->badge_class }}">
             <div>
                 <span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Status Pertumbuhan Terakhir:</span>
                 <div class="font-bold text-sm">{{ $latestMeasurement->stunting_status_label }}</div>
@@ -105,7 +105,7 @@
                     TB: {{ $latestMeasurement->height }} cm (Z: {{ $latestMeasurement->zscore_tb_u }} SD) • BB: {{ $latestMeasurement->weight }} kg (Z: {{ $latestMeasurement->zscore_bb_u }} SD)
                 </div>
             </div>
-            <div class="text-right font-medium">
+            <div class="text-left sm:text-right print:text-right font-medium shrink-0">
                 <div>Pemeriksaan: {{ $latestMeasurement->measurement_date->translatedFormat('d F Y') }}</div>
                 <div>Kenaikan BB: {{ $latestMeasurement->is_weight_stagnant ? '⚠️ 2T (Stagnan)' : '✅ Normal' }}</div>
             </div>
@@ -115,7 +115,8 @@
         <!-- Tabel Riwayat Penimbangan -->
         <div class="space-y-1.5">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">I. Riwayat Penimbangan & Pengukuran Berkala</h3>
-            <table class="w-full text-left text-[11px] border border-slate-300">
+            <div class="overflow-x-auto print:overflow-visible">
+            <table class="w-full text-left text-[11px] border border-slate-300 min-w-[640px] print:min-w-0">
                 <thead class="bg-slate-100 border-b border-slate-300 text-slate-700">
                     <tr>
                         <th class="py-1.5 px-2 text-center border-r border-slate-300">No.</th>
@@ -151,12 +152,14 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
 
         <!-- Tabel Riwayat Imunisasi & Vitamin A -->
         <div class="space-y-1.5">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">II. Riwayat Imunisasi Dasar & Suplementasi Vitamin A</h3>
-            <table class="w-full text-left text-[11px] border border-slate-300">
+            <div class="overflow-x-auto print:overflow-visible">
+            <table class="w-full text-left text-[11px] border border-slate-300 min-w-[540px] print:min-w-0">
                 <thead class="bg-slate-100 border-b border-slate-300 text-slate-700">
                     <tr>
                         <th class="py-1.5 px-2 text-center border-r border-slate-300">No.</th>
@@ -184,10 +187,11 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
 
         <!-- Signatures & Verification -->
-        <div class="pt-6 grid grid-cols-2 text-center text-xs text-slate-700 gap-8">
+        <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 text-center text-xs text-slate-700 gap-8">
             <div class="space-y-14">
                 <div>
                     <p>Orang Tua / Wali Balita,</p>

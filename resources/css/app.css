@@ -51,3 +51,12 @@ input[type="number"] {
     width: 2.25rem;
     height: 100%;
 }
+
+/* Hide horizontal scrollbar for mobile tab strips while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

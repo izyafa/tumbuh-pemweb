@@ -21,15 +21,15 @@
                     Data agregat seluruh Posyandu binaan
                 </p>
             </div>
-            <div class="flex items-center space-x-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a href="{{ route('admin.users') }}" 
-                   class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition">
-                    <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500"></i>
+                   class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition">
+                    <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
                     <span>Kelola Kader</span>
                 </a>
                 <a href="{{ route('admin.videos') }}" 
-                   class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition">
-                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                   class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition">
+                    <i data-lucide="video" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Kelola Modul Video</span>
                 </a>
             </div>
@@ -37,42 +37,42 @@
     </div>
 
     <!-- System Metrics Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Total Children -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Total Balita</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalChildren }}</span>
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
+            <span class="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Total Balita</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalChildren }}</span>
                 <span class="text-xs text-slate-500">jiwa</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-2">Tersebar di wilayah Posyandu</p>
         </div>
 
         <!-- Global Stunting Rate -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Prevalensi Stunting</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold tracking-tight text-rose-600 tabular-nums">{{ $stuntingRate }}%</span>
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
+            <span class="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Prevalensi Stunting</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-rose-600 tabular-nums">{{ $stuntingRate }}%</span>
                 <span class="text-xs text-slate-500 tabular-nums">({{ $severelyStunted + $stunted }} anak)</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-2">Target Nasional: &lt; 14%</p>
         </div>
 
         <!-- Total Kader Active -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Kader Terdaftar</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalKaders }}</span>
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
+            <span class="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Kader Terdaftar</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalKaders }}</span>
                 <span class="text-xs text-slate-500">petugas</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-2">Pengguna lapangan aktif</p>
         </div>
 
         <!-- Total Measurement Records -->
-        <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Log Penimbangan</span>
-            <div class="flex items-baseline space-x-2">
-                <span class="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalMeasurements }}</span>
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm">
+            <span class="text-[11px] sm:text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Log Penimbangan</span>
+            <div class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 tabular-nums">{{ $totalMeasurements }}</span>
                 <span class="text-xs text-slate-500">kali timbang</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-2">Riwayat biometrik tersimpan</p>
@@ -142,7 +142,7 @@
                 <p class="text-[11px] text-slate-500">Deteksi dini weight faltering dan wasting pada balita.</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="p-4 rounded-md bg-amber-50/75 border border-amber-200 space-y-1">
                     <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-800">BB Tidak Naik (2T Rule)</span>
                     <div class="text-2xl font-bold font-mono text-amber-900">{{ $stagnantWeightCount }}</div>
@@ -166,12 +166,41 @@
     </div>
 
     <!-- Recent Measurements Table -->
-    <div class="bg-white border border-slate-200 rounded-lg shadow-sm">
-        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Entri Penimbangan Terkini di Seluruh Posyandu</h3>
-            <a href="{{ route('kader.children.index') }}" class="text-xs text-lime-700 hover:underline font-medium">Buka Data Balita &rarr;</a>
+            <a href="{{ route('kader.children.index') }}" class="text-xs text-lime-700 hover:underline font-medium shrink-0">Buka Data Balita &rarr;</a>
         </div>
-        <div class="overflow-x-auto">
+
+        <!-- Mobile Card List -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse($recentRecords as $r)
+                <div class="p-4 space-y-2 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <a href="{{ route('kader.children.show', $r->child_id) }}" class="font-semibold text-slate-900 hover:underline hover:text-lime-700 block truncate">
+                                {{ $r->child->full_name }}
+                            </a>
+                            <div class="text-[11px] text-slate-500">
+                                <span class="font-mono">{{ $r->measurement_date->format('d/m/Y') }}</span> • {{ $r->measuredBy->name ?? 'Kader' }}
+                            </div>
+                        </div>
+                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border shrink-0 {{ $r->badge_class }}">
+                            {{ $r->stunting_status_label }}
+                        </span>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded border border-slate-100 flex items-center justify-between">
+                        <span>TB: <strong>{{ $r->height }} cm</strong></span>
+                        <span>BB: <strong>{{ $r->weight }} kg</strong></span>
+                    </div>
+                </div>
+            @empty
+                <div class="py-6 text-center text-slate-400 text-xs">Belum ada riwayat pengukuran.</div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
                     <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">

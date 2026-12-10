@@ -3,40 +3,40 @@
 @section('title', 'Pemantauan Pertumbuhan — ' . $child->full_name)
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 py-8 space-y-6" x-data="parentKms()">
+<div class="max-w-4xl mx-auto px-4 py-5 sm:py-8 space-y-5 sm:space-y-6" x-data="parentKms()">
 
     <!-- Top Mother-Friendly Header -->
-    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+    <div class="bg-white border border-slate-200 rounded-lg p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
+            <div class="space-y-1 min-w-0">
                 <span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-lime-50 text-lime-800 border border-lime-200">
-                    <i data-lucide="shield-check" class="w-3 h-3 text-lime-600"></i>
+                    <i data-lucide="shield-check" class="w-3 h-3 text-lime-600 shrink-0"></i>
                     <span>Portal Resmi Pemantauan Posyandu</span>
                 </span>
-                <h1 class="text-xl font-bold tracking-tight text-slate-900">{{ $child->full_name }}</h1>
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">{{ $child->full_name }}</h1>
                 <p class="text-xs text-slate-500">
                     Lahir: {{ $child->date_of_birth->translatedFormat('d F Y') }} • Usia: <strong>{{ $child->age_in_months }} Bulan</strong> • {{ $child->gender_label }}
                 </p>
             </div>
 
             <!-- Actions: Print KMS & WhatsApp -->
-            <div class="shrink-0 flex flex-wrap items-center gap-2">
+            <div class="w-full sm:w-auto shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <a href="{{ route('parent.kms-print', $child->public_token) }}" target="_blank"
-                   class="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition shadow-2xs">
-                    <i data-lucide="printer" class="w-4 h-4 text-slate-500"></i>
+                   class="inline-flex items-center justify-center space-x-1.5 px-3.5 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition shadow-2xs">
+                    <i data-lucide="printer" class="w-4 h-4 text-slate-500 shrink-0"></i>
                     <span>Cetak KMS</span>
                 </a>
                 <a href="{{ $waShareUrl }}" target="_blank"
-                   class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
-                    <i data-lucide="message-circle-more" class="w-4 h-4"></i>
-                    <span>Bagikan ke WhatsApp Keluarga</span>
+                   class="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                    <i data-lucide="message-circle-more" class="w-4 h-4 shrink-0"></i>
+                    <span>Bagikan ke WhatsApp</span>
                 </a>
             </div>
         </div>
 
         <!-- 60-Month Milestone Progress Bar -->
         <div class="mt-5 pt-4 border-t border-slate-100">
-            <div class="flex items-center justify-between text-xs text-slate-600 mb-1.5 font-medium">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-slate-600 mb-1.5 font-medium">
                 <span>Perjalanan 1.000 Hari Pertama Kehidupan (HPK)</span>
                 <span class="tabular-nums font-mono font-bold text-lime-800">{{ $child->age_in_months }} / 60 Bulan ({{ round(min(100, ($child->age_in_months / 60) * 100)) }}%)</span>
             </div>
@@ -118,7 +118,7 @@
                         <span class="text-sm font-semibold opacity-75">cm</span>
                     </div>
 
-                    <div class="pt-2 border-t border-current/15 text-xs opacity-90 flex items-center justify-between">
+                    <div class="pt-2 border-t border-current/15 text-xs opacity-90 flex flex-wrap items-center justify-between gap-1.5">
                         <span class="flex items-center space-x-1.5">
                             <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
                             <span>Status Gizi: <strong>{{ $latestMeasurement->wasting_status_label }}</strong></span>
@@ -153,21 +153,21 @@
 
     <!-- Portal Tab Navigation -->
     <div class="border-b border-slate-200">
-        <nav class="flex space-x-2 sm:space-x-4">
+        <nav class="flex overflow-x-auto no-scrollbar space-x-2 sm:space-x-4">
             <button type="button" @click="setTab('kms')"
                     :class="activeTab === 'kms' 
                         ? 'border-lime-600 text-lime-800 bg-lime-50/70 border-b-2 font-bold' 
                         : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium'"
-                    class="py-2.5 px-3.5 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm cursor-pointer">
-                <i data-lucide="line-chart" class="w-4 h-4"></i>
+                    class="py-2.5 px-3 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer">
+                <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
                 <span>Grafik Pertumbuhan KMS</span>
             </button>
             <button type="button" @click="setTab('imunisasi')"
                     :class="activeTab === 'imunisasi' 
                         ? 'border-sky-600 text-sky-800 bg-sky-50/70 border-b-2 font-bold' 
                         : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium'"
-                    class="py-2.5 px-3.5 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm cursor-pointer">
-                <i data-lucide="shield-plus" class="w-4 h-4"></i>
+                    class="py-2.5 px-3 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer">
+                <i data-lucide="shield-plus" class="w-4 h-4 shrink-0"></i>
                 <span>Buku Imunisasi &amp; Vitamin A</span>
                 <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-sky-100 text-sky-800 font-semibold border border-sky-200">
                     {{ $child->immunizationRecords->count() }}
@@ -182,21 +182,20 @@
         <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
             <!-- Accordion Header Button -->
             <button type="button" @click="toggleKmsChart()"
-                    class="w-full p-4 sm:p-5 flex items-center justify-between text-left hover:bg-slate-50/80 transition cursor-pointer">
-                <div class="flex items-center space-x-3.5">
+                    class="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition cursor-pointer">
+                <div class="flex items-start sm:items-center space-x-3.5 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center shrink-0">
                         <i data-lucide="line-chart" class="w-5 h-5 text-lime-700"></i>
                     </div>
-                    <div>
-                        <div class="flex items-center space-x-2">
-                            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Grafik Digital KMS Balita</h2>
-                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Buku KIA Digital</span>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <h2 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Grafik Digital Balita</h2>
                         </div>
                         <p class="text-xs text-slate-500 mt-0.5">Kurva Pertumbuhan Standar Antropometri WHO 2006 (Kemenkes RI)</p>
                     </div>
                 </div>
-                <div class="flex items-center space-x-2 text-xs font-bold text-lime-800 shrink-0 bg-lime-50 hover:bg-lime-100/80 px-3 py-1.5 rounded-lg border border-lime-200 transition">
-                    <span x-text="showKmsChart ? 'Sembunyikan Kurva' : 'Buka Kurva Lengkap'">Buka Kurva Lengkap</span>
+                <div class="flex items-center justify-center space-x-2 text-xs font-bold text-lime-800 shrink-0 bg-lime-50 hover:bg-lime-100/80 px-3 py-1.5 rounded-lg border border-lime-200 transition self-start sm:self-auto">
+                    <span x-text="showKmsChart ? 'Sembunyikan Kurva' : 'Buka Kurva'">Buka Kurva</span>
                     <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': showKmsChart }"></i>
                 </div>
             </button>
@@ -208,21 +207,21 @@
                         Pilih jenis kurva antropometri untuk melihat perbandingan dengan standar median WHO:
                     </p>
                     <!-- Toggle TB/U vs BB/U -->
-                    <div class="inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 text-xs font-medium self-start sm:self-auto">
+                    <div class="grid grid-cols-2 sm:inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 text-xs font-medium w-full sm:w-auto">
                         <button type="button" @click="switchChart('tb_u')"
                                 :class="chartType === 'tb_u' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-                                class="px-3 py-1.5 rounded-md transition cursor-pointer">
+                                class="px-3 py-1.5 rounded-md transition cursor-pointer text-center">
                             Tinggi Badan (TB/U)
                         </button>
                         <button type="button" @click="switchChart('bb_u')"
                                 :class="chartType === 'bb_u' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-                                class="px-3 py-1.5 rounded-md transition cursor-pointer">
+                                class="px-3 py-1.5 rounded-md transition cursor-pointer text-center">
                             Berat Badan (BB/U)
                         </button>
                     </div>
                 </div>
 
-                <div class="relative w-full h-[320px] sm:h-[380px]">
+                <div class="relative w-full h-[280px] sm:h-[380px]">
                     <canvas id="parentKmsCanvas"></canvas>
                 </div>
 
@@ -242,7 +241,6 @@
                 <div class="space-y-1">
                     <div class="flex items-center space-x-2">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900">Rekomendasi Menu Gizi &amp; MPASI Seimbang</h3>
-                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-lime-100 text-lime-800 font-semibold border border-lime-200">Gemini AI</span>
                     </div>
                     <p class="text-xs text-slate-600 leading-relaxed max-w-xl">
                         Bingung mengolah menu makan si kecil hari ini? Racik menu harian bergizi tinggi dari bahan pangan lokal (kombinasi telur, ikan kembung, sayur) yang disesuaikan dengan anggaran belanja harian keluarga.
@@ -280,7 +278,7 @@
             </div>
 
             <!-- Quick Search Bar from Parent Portal -->
-            <form action="{{ route('edukasi.index') }}" method="GET" class="flex items-center gap-2 pt-2 border-t border-slate-100">
+            <form action="{{ route('edukasi.index') }}" method="GET" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-slate-100">
                 <div class="relative flex-1">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                         <i data-lucide="search" class="w-3.5 h-3.5"></i>
@@ -298,10 +296,10 @@
     <!-- Tab 2: Buku Imunisasi & Vitamin A -->
     <div x-show="activeTab === 'imunisasi'" class="space-y-6" x-cloak>
         <!-- Child Immunization History Card for Parents -->
-        <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="bg-white border border-slate-200 rounded-lg p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
                 <div class="flex items-center space-x-2.5">
-                    <div class="w-8 h-8 rounded-md bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                    <div class="w-8 h-8 rounded-md bg-sky-100 text-sky-700 flex items-center justify-center font-bold shrink-0">
                         <i data-lucide="shield-plus" class="w-4 h-4"></i>
                     </div>
                     <div>
@@ -309,7 +307,7 @@
                         <p class="text-xs text-slate-500">Catatan resmi imunisasi dasar dan suplementasi yang diberikan oleh Posyandu/Puskesmas.</p>
                     </div>
                 </div>
-                <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold border border-sky-200">
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold border border-sky-200 self-start sm:self-auto shrink-0">
                     {{ $child->immunizationRecords->count() }} Vaksin/Dosis
                 </span>
             </div>
@@ -321,7 +319,34 @@
                     <p class="text-xs text-slate-400 mt-1">Bawa buku KIA saat Posyandu untuk didata oleh kader.</p>
                 </div>
             @else
-                <div class="overflow-x-auto">
+                <!-- Mobile Card List -->
+                <div class="md:hidden divide-y divide-slate-100 -mx-4 px-4">
+                    @foreach($child->immunizationRecords as $im)
+                        <div class="py-3 space-y-2 text-xs">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="font-semibold text-slate-900">{{ $im->vaccine_name }}</div>
+                                <span class="inline-flex items-center space-x-1 text-emerald-700 text-[11px] font-semibold shrink-0">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                    <span>Lengkap</span>
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border {{ $im->category_badge_class }}">
+                                    {{ $im->category_label }}
+                                </span>
+                                <span class="font-mono text-[11px] text-slate-600">
+                                    {{ $im->administered_date->translatedFormat('d F Y') }}
+                                </span>
+                            </div>
+                            @if($im->notes)
+                                <div class="text-[11px] text-slate-500">{{ $im->notes }}</div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+
+                <!-- Desktop Table -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">

@@ -4,7 +4,7 @@
 @section('page_title', 'Tumbuh Academy')
 
 @section('content')
-<div class="space-y-6 max-w-6xl mx-auto" x-data="academyApp()">
+<div class="space-y-6 max-w-6xl mx-auto @guest px-4 sm:px-6 py-5 sm:py-6 @endguest" x-data="academyApp()">
 
     <!-- Header Banner -->
     <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
@@ -212,7 +212,7 @@
 
                     <!-- Action Buttons: Tonton Video di kiri & Detail Modul di kanan -->
                     <div class="pt-3 border-t border-slate-100">
-                        <div class="grid grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <!-- Left: Tonton Video -->
                             <button type="button" @click="openPlayer(@js($vid))"
                                     class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-bold transition flex items-center justify-center space-x-1.5 shadow-sm hover:shadow-md cursor-pointer group/btn">

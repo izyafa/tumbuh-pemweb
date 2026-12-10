@@ -4,20 +4,20 @@
 @section('page_title', 'Modul Edukasi')
 
 @section('content')
-<div class="max-w-6xl mx-auto space-y-6" x-data="showVideoApp()">
+<div class="max-w-6xl mx-auto space-y-6 @guest px-4 sm:px-6 py-5 sm:py-6 @endguest" x-data="showVideoApp()">
 
     <!-- Top Breadcrumb & Navigation -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <nav class="flex items-center space-x-2 text-xs text-slate-500">
-            <a href="{{ route('edukasi.index') }}" class="hover:text-lime-700 transition flex items-center space-x-1 font-medium">
+        <nav class="flex items-center space-x-2 text-xs text-slate-500 min-w-0">
+            <a href="{{ route('edukasi.index') }}" class="hover:text-lime-700 transition flex items-center space-x-1 font-medium shrink-0">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                <span>Kembali ke Katalog Tumbuh Academy</span>
+                <span>Kembali ke Katalog<span class="hidden sm:inline"> Tumbuh Academy</span></span>
             </a>
-            <span class="text-slate-300">/</span>
-            <span class="text-slate-700 font-semibold truncate max-w-xs">{{ $video->category }}</span>
+            <span class="text-slate-300 shrink-0">/</span>
+            <span class="text-slate-700 font-semibold truncate max-w-[160px] sm:max-w-xs">{{ $video->category }}</span>
         </nav>
 
-        <div class="flex items-center space-x-2">
+        <div class="flex flex-wrap items-center gap-2">
             <!-- Share WhatsApp Button -->
             @php
                 $shareText = rawurlencode("Halo Bunda/Kader, mari tonton video edukasi gizi dan stunting: \"{$video->title}\"\n\nTonton selengkapnya di Tumbuh Academy:\n" . url()->current());
@@ -55,7 +55,7 @@
             </div>
 
             <!-- YouTube Direct Link & Helper Notice -->
-            <div class="flex items-center justify-between text-xs text-slate-500 px-1 -mt-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1 -mt-3">
                 <span class="flex items-center space-x-1">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5 text-lime-600"></i>
                     <span>Materi Resmi Kemenkes RI / UNICEF</span>
@@ -75,7 +75,7 @@
                     </span>
                     <span class="inline-flex items-center space-x-1 text-slate-400 text-xs">
                         <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-                        <span>Dipublikasikan: {{ $video->created_at->format('d M Y') }}</span>
+                        <span>Dipublikasikan: {{ $video->created_at->translatedFormat('d M Y') }}</span>
                     </span>
                     <span class="inline-flex items-center space-x-1 text-emerald-700 font-medium text-xs bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -102,9 +102,9 @@
             <!-- Interactive Quiz Section -->
             @if(!empty($video->quiz_data))
                 <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                         <div class="flex items-center space-x-2">
-                            <div class="w-7 h-7 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center font-bold text-sm">
+                            <div class="w-7 h-7 rounded-lg bg-lime-100 text-lime-800 flex items-center justify-center font-bold text-sm shrink-0">
                                 ?
                             </div>
                             <div>
@@ -112,7 +112,7 @@
                                 <p class="text-xs text-slate-500">Jawab pertanyaan di bawah ini untuk mengukur pemahaman materi setelah menonton video.</p>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 border border-slate-200 self-start sm:self-auto shrink-0">
                             {{ count($video->quiz_data) }} Pertanyaan
                         </span>
                     </div>

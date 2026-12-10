@@ -15,7 +15,35 @@ class BroadcastController extends Controller
      */
     public function index(Request $request): View
     {
-        $children = Child::orderBy('full_name', 'asc')->get();
+        $query = Child::query();
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('full_name', 'ilike', "%{$search}%")
+                  ->orWhere('parent_name', 'ilike', "%{$search}%")
+                  ->orWhere('parent_phone', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('age')) {
+            $now = Carbon::now();
+            switch ($request->input('age')) {
+                case '0-5':
+                    $query->where('date_of_birth', '>', $now->copy()->subMonths(6));
+                    break;
+                case '6-23':
+                    $query->where('date_of_birth', '<=', $now->copy()->subMonths(6))
+                          ->where('date_of_birth', '>', $now->copy()->subMonths(24));
+                    break;
+                case '24-59':
+                    $query->where('date_of_birth', '<=', $now->copy()->subMonths(24));
+                    break;
+            }
+        }
+
+        $children = $query->orderBy('full_name', 'asc')->paginate(10)->withQueryString();
+        $totalChildren = Child::count();
         $posyanduName = Auth::user()->posyandu_name ?? 'Posyandu Melati RW 03';
 
         // Default next Posyandu schedule recommendation
@@ -25,6 +53,7 @@ class BroadcastController extends Controller
 
         return view('kader.broadcast.index', compact(
             'children',
+            'totalChildren',
             'posyanduName',
             'defaultDate',
             'defaultTime',

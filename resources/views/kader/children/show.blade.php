@@ -36,42 +36,41 @@
                 </div>
             </div>
 
-            <!-- Right: Action Buttons Toolbar (Always Inline on Laptop & Desktop) -->
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <!-- Right: Action Buttons Toolbar (Wraps cleanly on mobile/tablet, inline on desktop) -->
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap xl:flex-nowrap items-center gap-2 shrink-0">
                 <!-- Add Single Measurement Trigger (Primary) -->
                 <button type="button" @click.stop="showAddModal = true"
-                        class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap transition cursor-pointer shrink-0">
+                        class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-lg bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap transition cursor-pointer shrink-0">
                     <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Catat Pengukuran</span>
                 </button>
 
                 <!-- Add Immunization Trigger (Primary) -->
                 <button type="button" @click.stop="showImunisasiModal = true; setTab('imunisasi');"
-                        class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap transition cursor-pointer shrink-0">
+                        class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-xs whitespace-nowrap transition cursor-pointer shrink-0">
                     <i data-lucide="syringe" class="w-3.5 h-3.5 shrink-0"></i>
                     <span>Catat Imunisasi</span>
                 </button>
 
-                <!-- WhatsApp Share Trigger & Print KMS (Inline Side by Side Pair) -->
-                <div class="inline-flex items-center gap-2 shrink-0">
-                    <button type="button" @click.stop="showWaModal = true"
-                            class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0">
-                        <i data-lucide="message-circle-more" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
-                        <span>WhatsApp Ibu</span>
-                    </button>
+                <!-- WhatsApp Share Trigger -->
+                <button type="button" @click.stop="showWaModal = true"
+                        class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold whitespace-nowrap transition cursor-pointer shrink-0">
+                    <i data-lucide="message-circle-more" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
+                    <span>WhatsApp Ibu</span>
+                </button>
 
-                    <a href="{{ route('kader.children.kms-print', $child->id) }}" target="_blank"
-                       class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium shadow-2xs whitespace-nowrap transition shrink-0" 
-                       title="Cetak Lembar KMS">
-                        <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
-                        <span>Cetak KMS</span>
-                    </a>
-                </div>
+                <!-- Print KMS -->
+                <a href="{{ route('kader.children.kms-print', $child->id) }}" target="_blank"
+                   class="inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium shadow-2xs whitespace-nowrap transition shrink-0" 
+                   title="Cetak Lembar KMS">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                    <span>Cetak KMS</span>
+                </a>
             </div>
         </div>
 
         <!-- Bottom Row: Structured Metadata Grid (Borders clarified with border-slate-300) -->
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4">
             
             <!-- 1. Kelahiran & Usia -->
             <div class="bg-slate-50 rounded-lg p-3 border border-slate-300">
@@ -301,17 +300,17 @@
                 <p class="text-xs text-slate-500 mt-0.5">Plotting deviasi standar (SD) pertumbuhan balita terhadap baku resmi WHO.</p>
             </div>
             <!-- Curve Type Toggle -->
-            <div class="inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 text-xs font-medium shrink-0">
+            <div class="grid grid-cols-2 sm:inline-flex rounded-lg p-1 bg-slate-100 border border-slate-200 text-xs font-medium w-full sm:w-auto shrink-0">
                 <button type="button" 
                         @click="switchChart('tb_u')" 
                         :class="chartType === 'tb_u' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-                        class="px-3 py-1 rounded-md transition cursor-pointer">
+                        class="px-3 py-1.5 sm:py-1 rounded-md transition cursor-pointer text-center">
                     Tinggi Badan (TB/U)
                 </button>
                 <button type="button" 
                         @click="switchChart('bb_u')" 
                         :class="chartType === 'bb_u' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-                        class="px-3 py-1 rounded-md transition cursor-pointer">
+                        class="px-3 py-1.5 sm:py-1 rounded-md transition cursor-pointer text-center">
                     Berat Badan (BB/U)
                 </button>
             </div>
@@ -343,7 +342,7 @@
         </div>
 
         <!-- Chart Canvas Container (Full Width Spacious) -->
-        <div class="relative w-full h-[360px] sm:h-[400px]">
+        <div class="relative w-full h-[280px] sm:h-[360px] lg:h-[400px]">
             <canvas id="kmsChartCanvas"></canvas>
         </div>
     </div>
@@ -397,13 +396,13 @@
         
         <!-- Table Tabs Navigation -->
         <div class="border-b border-slate-200">
-            <nav class="flex space-x-2 sm:space-x-4">
+            <nav class="flex overflow-x-auto no-scrollbar space-x-2 sm:space-x-4">
                 <button type="button" @click.stop="setTab('penimbangan')"
                         :class="activeTab === 'penimbangan' 
                             ? 'border-lime-600 text-lime-800 bg-lime-50/70 border-b-2 font-bold' 
                             : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium'"
-                        class="py-2.5 px-3.5 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm cursor-pointer">
-                    <i data-lucide="scale" class="w-4 h-4"></i>
+                        class="py-2.5 px-3 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer">
+                    <i data-lucide="scale" class="w-4 h-4 shrink-0"></i>
                     <span>Riwayat Penimbangan &amp; Pengukuran</span>
                     <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
                         {{ $totalMeasurementsCount }}
@@ -414,8 +413,8 @@
                         :class="activeTab === 'imunisasi' 
                             ? 'border-sky-600 text-sky-800 bg-sky-50/70 border-b-2 font-bold' 
                             : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 font-medium'"
-                        class="py-2.5 px-3.5 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm cursor-pointer">
-                    <i data-lucide="syringe" class="w-4 h-4"></i>
+                        class="py-2.5 px-3 sm:px-4 rounded-t-lg transition-colors flex items-center space-x-2 text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer">
+                    <i data-lucide="syringe" class="w-4 h-4 shrink-0"></i>
                     <span>Buku Imunisasi &amp; Vitamin A</span>
                     <span class="px-2 py-0.5 text-[10px] font-mono rounded-full bg-sky-100 text-sky-800 font-semibold border border-sky-200">
                         {{ $totalImmunizationsCount }}
@@ -427,19 +426,75 @@
         <!-- Tab 1: Riwayat Penimbangan & Pengukuran -->
         <div x-show="activeTab === 'penimbangan'" class="space-y-4">
             <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/40">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/40">
                     <div>
                         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700">Riwayat Penimbangan &amp; Pengukuran Lengkap</h3>
                         <p class="text-[11px] text-slate-500">Semua entri log biometrik yang tercatat di KMS digital.</p>
                     </div>
                     <button type="button" @click.stop="showAddModal = true"
-                            class="text-xs text-lime-700 hover:text-lime-800 font-bold inline-flex items-center space-x-1 cursor-pointer">
+                            class="text-xs text-lime-700 hover:text-lime-800 font-bold inline-flex items-center space-x-1 cursor-pointer self-start sm:self-auto shrink-0">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         <span>Catat Pengukuran</span>
                     </button>
                 </div>
 
-                <div class="overflow-x-auto">
+                <!-- Mobile Card List -->
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse($measurementRecords as $rec)
+                        <div class="p-4 space-y-2.5 text-xs">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="font-mono font-bold text-slate-900">{{ $rec->measurement_date->format('d/m/Y') }}</div>
+                                    <div class="text-[11px] text-slate-500">Usia {{ $rec->age_in_months }} bln</div>
+                                </div>
+                                <form action="{{ route('kader.measurements.destroy', $rec->id) }}" method="POST" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button"
+                                            onclick="confirmDelete(this, {
+                                                title: 'Hapus Catatan Penimbangan',
+                                                itemTag: 'Riwayat Antropometri Balita',
+                                                message: 'Apakah Anda yakin ingin menghapus data penimbangan tanggal {{ $rec->measurement_date->translatedFormat('d F Y') }}? Grafik pertumbuhan KMS anak ini akan diperbarui secara otomatis.',
+                                                itemDetail: 'Tanggal: {{ $rec->measurement_date->translatedFormat('d F Y') }} • Usia: {{ $rec->child_age_months }} Bulan • TB: {{ $rec->height }} cm • BB: {{ $rec->weight }} kg (Status: {{ $rec->stunting_status_label }})',
+                                                confirmText: 'Ya, Hapus Penimbangan'
+                                            })"
+                                            class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer" title="Hapus Catatan Penimbangan">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 font-mono text-[11px]">
+                                <div><span class="text-slate-400">TB:</span> <strong class="text-slate-900">{{ number_format($rec->height, 1) }} cm</strong></div>
+                                <div><span class="text-slate-400">BB:</span> <strong class="text-slate-900">{{ number_format($rec->weight, 2) }} kg</strong></div>
+                                <div><span class="text-slate-400">Z TB/U:</span> <strong class="{{ $rec->zscore_tb_u < -2 ? 'text-rose-600' : 'text-slate-800' }}">{{ $rec->zscore_tb_u > 0 ? '+' : '' }}{{ number_format($rec->zscore_tb_u, 2) }}</strong></div>
+                                <div><span class="text-slate-400">Z BB/U:</span> <strong class="text-slate-700">{{ $rec->zscore_bb_u > 0 ? '+' : '' }}{{ number_format($rec->zscore_bb_u, 2) }}</strong></div>
+                                @if($rec->head_circum || $rec->arm_circum)
+                                    <div class="col-span-2 text-slate-500">
+                                        LK: {{ $rec->head_circum ? $rec->head_circum . ' cm' : '-' }} • LiLA: {{ $rec->arm_circum ? $rec->arm_circum . ' cm' : '-' }}
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium border {{ $rec->badge_class }}">
+                                    {{ $rec->stunting_status_label }}
+                                </span>
+                                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-medium border {{ $rec->wasting_badge_class }}">
+                                    {{ $rec->wasting_status_label }}
+                                </span>
+                                @if($rec->is_weight_stagnant)
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">2T Stagnan</span>
+                                @else
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Naik</span>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div class="py-8 text-center text-slate-400 text-xs">Belum ada riwayat penimbangan tercatat.</div>
+                    @endforelse
+                </div>
+
+                <!-- Desktop Table -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -582,7 +637,51 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto">
+                <!-- Mobile Card List (Imunisasi) -->
+                <div class="md:hidden divide-y divide-slate-100">
+                    @forelse($immunizationRecords as $idx => $im)
+                        <div class="p-4 space-y-2 text-xs">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-900">{{ $im->vaccine_name }}</div>
+                                    <div class="text-[11px] font-mono text-slate-500 mt-0.5">
+                                        {{ $im->administered_date->translatedFormat('d F Y') }}
+                                        @if($im->batch_number) • Batch: {{ $im->batch_number }} @endif
+                                    </div>
+                                </div>
+                                <form action="{{ route('kader.immunizations.destroy', $im->id) }}" method="POST" class="inline shrink-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button"
+                                            onclick="confirmDelete(this, {
+                                                title: 'Hapus Catatan Imunisasi & Vitamin',
+                                                itemTag: 'Buku Imunisasi & Suplementasi',
+                                                message: 'Apakah Anda yakin ingin menghapus catatan pemberian {{ addslashes($im->vaccine_name) }} ini dari buku KMS balita?',
+                                                itemDetail: '{{ addslashes($im->vaccine_name) }} ({{ $im->category_label }}) • Diberikan: {{ $im->administered_date->translatedFormat('d F Y') }} • No. Batch: {{ $im->batch_number ?? '-' }} • Petugas: {{ addslashes($im->recordedBy->name ?? 'Kader Posyandu') }}',
+                                                confirmText: 'Ya, Hapus Catatan Imunisasi'
+                                            })"
+                                            class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer" title="Hapus Catatan Imunisasi">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold border {{ $im->category_badge_class }}">
+                                    {{ $im->category_label }}
+                                </span>
+                                <span class="text-[11px] text-slate-500">Oleh: {{ $im->recordedBy->name ?? 'Kader Posyandu' }}</span>
+                            </div>
+                            @if($im->notes)
+                                <div class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-100">{{ $im->notes }}</div>
+                            @endif
+                        </div>
+                    @empty
+                        <div class="py-8 text-center text-slate-400 text-xs">Belum ada catatan imunisasi atau vitamin A yang tercatat.</div>
+                    @endforelse
+                </div>
+
+                <!-- Desktop Table (Imunisasi) -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -649,9 +748,9 @@
 
     <!-- Modal: Catat Imunisasi & Vitamin A (Overlay with @click.self) -->
     <div x-show="showImunisasiModal" x-cloak
-         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-4"
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-3 sm:p-4"
          @click.self="showImunisasiModal = false">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4" @click.stop>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4" @click.stop>
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center space-x-2 text-sky-700">
                     <i data-lucide="syringe" class="w-5 h-5"></i>
@@ -814,9 +913,9 @@
 
     <!-- Modal: Catat Pengukuran Single Entry (Overlay with @click.self) -->
     <div x-show="showAddModal" x-cloak
-         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-4"
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-3 sm:p-4"
          @click.self="showAddModal = false">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4" @click.stop>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4" @click.stop>
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center space-x-2 text-lime-700">
                     <i data-lucide="scale" class="w-5 h-5"></i>
@@ -844,7 +943,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="modal_weight" class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Berat Badan (kg) *</label>
                         <input type="number" step="0.01" min="1" max="50" name="weight" id="modal_weight" required placeholder="Contoh: 9.8"
@@ -857,7 +956,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="modal_head" class="block font-semibold uppercase tracking-wider text-slate-700 mb-1">Lingkar Kepala (cm)</label>
                         <input type="number" step="0.1" min="20" max="70" name="head_circum" id="modal_head" placeholder="Contoh: 44.5 (Opsional)"
@@ -890,9 +989,9 @@
 
     <!-- Modal: WhatsApp Share Link Generator (Overlay with @click.self & message-circle-more) -->
     <div x-show="showWaModal" x-cloak
-         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-4"
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 flex items-center justify-center p-3 sm:p-4"
          @click.self="showWaModal = false">
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full p-6 space-y-4" @click.stop>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4" @click.stop>
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center space-x-2 text-emerald-700">
                     <i data-lucide="message-circle-more" class="w-5 h-5"></i>
@@ -908,10 +1007,10 @@
                 
                 <textarea readonly rows="8" class="w-full p-3 font-mono text-[11px] rounded-lg bg-slate-50 border border-slate-200 text-slate-800 select-all leading-relaxed">{{ $waText }}</textarea>
 
-                <div class="flex items-center justify-between pt-2" x-data="{ copied: false }">
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 pt-2" x-data="{ copied: false }">
                     <button type="button" 
                             @click="navigator.clipboard.writeText(`{{ addslashes($waText) }}`); copied = true; setTimeout(() => copied = false, 2500);"
-                            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer transition">
+                            class="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-2 sm:py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer transition">
                         <template x-if="!copied">
                             <span class="inline-flex items-center space-x-1">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -927,7 +1026,7 @@
                     </button>
 
                     <a href="{{ $waShareUrl }}" target="_blank"
-                       class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm">
+                       class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm">
                         <i data-lucide="message-circle-more" class="w-3.5 h-3.5"></i>
                         <span>Buka WhatsApp Sekarang</span>
                     </a>

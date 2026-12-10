@@ -13,7 +13,7 @@
         </a>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+    <div class="bg-white border border-slate-200 rounded-lg shadow-sm p-4 sm:p-6">
         <div class="border-b border-slate-100 pb-4 mb-5">
             <h2 class="text-base font-semibold text-slate-900">Perbarui Identitas Balita</h2>
             <p class="text-xs text-slate-500 mt-0.5">Perubahan data kelahiran akan mempengaruhi kalkulasi Z-Score historis balita.</p>
@@ -134,7 +134,7 @@
             </div>
 
             <!-- Submit -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
                 <button type="button" 
                         onclick="confirmDelete(document.getElementById('delete-child-form'), {
                             title: 'Hapus Data Balita',
@@ -142,15 +142,15 @@
                             itemDetail: '{{ addslashes($child->full_name) }} (NIK: {{ $child->nik }})',
                             confirmText: 'Ya, Hapus Balita'
                         })"
-                        class="text-xs text-rose-600 hover:text-rose-800 font-semibold transition cursor-pointer">
+                        class="text-xs text-rose-600 hover:text-rose-800 font-semibold transition cursor-pointer py-1.5 text-center sm:text-left">
                     Hapus Data Balita
                 </button>
 
-                <div class="flex items-center space-x-3">
-                    <a href="{{ route('kader.children.show', $child->id) }}" class="px-4 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                    <a href="{{ route('kader.children.show', $child->id) }}" class="px-4 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-200 sm:border-transparent text-center transition">
                         Batal
                     </a>
-                    <button type="submit" class="px-5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition flex items-center space-x-1.5 cursor-pointer">
+                    <button type="submit" class="px-5 py-2.5 sm:py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition flex items-center justify-center space-x-1.5 cursor-pointer">
                         <i data-lucide="save" class="w-4 h-4"></i>
                         <span>Simpan Perubahan</span>
                     </button>

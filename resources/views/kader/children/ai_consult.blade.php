@@ -21,7 +21,7 @@
                 <span>Kembali ke Grafik KMS & Rekam Gizi</span>
             </a>
 
-            <div class="flex items-center space-x-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('kader.children.kms-print', $child->id) }}" target="_blank"
                    class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition shadow-2xs">
                     <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-500"></i>
@@ -113,7 +113,7 @@
                     </div>
                 </div>
                 <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-lime-50 text-lime-800 font-semibold border border-lime-200 self-start sm:self-auto">
-                    Engine: Google Gemini Live AI
+                    Powered by Gemini AI
                 </span>
             </div>
 
@@ -206,9 +206,9 @@
 
                         <!-- Part 2: Tactical Menu Plan -->
                         <div class="bg-white border border-slate-200 rounded-md p-4 space-y-2.5 md:col-span-2">
-                            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
                                 <div class="flex items-center space-x-1.5">
-                                    <i data-lucide="utensils" class="w-4 h-4 text-lime-700"></i>
+                                    <i data-lucide="utensils" class="w-4 h-4 text-lime-700 shrink-0"></i>
                                     <span>2. Menu Harian Pangan Lokal Rendah Biaya</span>
                                 </div>
                                 <span class="text-[11px] font-mono text-lime-800 font-semibold" x-text="'Budget: ' + formatRupiah(budget)"></span>
@@ -250,12 +250,12 @@
             <!-- Fallback: Display Latest Saved Consultation if not re-generated yet -->
             @if($latestConsultation)
                 <div x-show="!consultation" class="pt-2 space-y-3">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <p class="text-xs text-slate-700 font-bold uppercase tracking-wider flex items-center space-x-1.5">
-                            <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                             <span>Hasil Racikan Terakhir ({{ $latestConsultation->created_at->translatedFormat('d M Y, H:i') }})</span>
                         </p>
-                        <span class="text-xs font-mono font-semibold text-lime-800 bg-lime-50 px-2 py-0.5 rounded border border-lime-200">
+                        <span class="text-xs font-mono font-semibold text-lime-800 bg-lime-50 px-2 py-0.5 rounded border border-lime-200 self-start sm:self-auto">
                             Anggaran: Rp{{ number_format($latestConsultation->daily_budget, 0, ',', '.') }}
                         </span>
                     </div>
@@ -322,13 +322,13 @@
         <!-- History of Consultations (Accordion / List) -->
         @if($child->aiConsultations->count() > 1)
             <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm space-y-3" x-data="{ openHistory: false }">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900">Riwayat Konsultasi & Racikan Menu Sebelumnya</h4>
                         <p class="text-xs text-slate-500">Terdapat {{ $child->aiConsultations->count() }} catatan konsultasi AI yang tersimpan untuk {{ $child->full_name }}.</p>
                     </div>
                     <button type="button" @click="openHistory = !openHistory" 
-                            class="inline-flex items-center space-x-1 text-xs font-semibold text-lime-700 hover:text-lime-800">
+                            class="inline-flex items-center space-x-1 text-xs font-semibold text-lime-700 hover:text-lime-800 self-start sm:self-auto shrink-0 cursor-pointer">
                         <span x-text="openHistory ? 'Tutup Riwayat' : 'Lihat Semua Riwayat (' + {{ $child->aiConsultations->count() }} + ')'"></span>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" :class="openHistory ? 'rotate-180' : ''"></i>
                     </button>
@@ -338,7 +338,7 @@
                     @foreach($child->aiConsultations->skip(1) as $c)
                         @php $hist = $c->ai_response; @endphp
                         <div class="p-3.5 rounded-md border border-slate-200 bg-slate-50 text-xs space-y-2">
-                            <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5">
                                 <span class="font-bold text-slate-800">{{ $c->created_at->translatedFormat('d F Y, H:i') }}</span>
                                 <span class="font-mono text-emerald-700 font-semibold">Budget: Rp{{ number_format($c->daily_budget, 0, ',', '.') }}</span>
                             </div>

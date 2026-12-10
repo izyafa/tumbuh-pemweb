@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="h-full bg-slate-50">
+<html lang="id" class="min-h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,13 +33,13 @@
             }
         }, 50);
     }
-}" class="h-full text-slate-800 antialiased font-sans flex flex-col md:flex-row bg-slate-50">
+}" @keydown.escape.window="mobileNav = false" class="min-h-screen text-slate-800 antialiased font-sans flex flex-col md:flex-row bg-slate-50">
 
     <!-- Sidebar Navigation -->
     <aside :class="sidebarCollapsed ? 'md:w-16' : 'md:w-64'" 
-           class="w-full bg-white border-r border-slate-200 flex flex-col shrink-0">
+           class="sticky top-0 z-30 md:h-screen w-full bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0">
         <!-- Brand Header -->
-        <div class="h-16 border-b border-slate-200 px-3 flex items-center justify-between"
+        <div class="h-14 sm:h-16 border-b border-slate-200 px-4 flex items-center justify-between"
              :class="sidebarCollapsed ? 'md:px-2 md:justify-center' : 'md:px-4'">
             <!-- Mobile Brand View -->
             <div class="flex items-center space-x-2.5 md:hidden">
@@ -81,7 +81,7 @@
 
             <!-- Mobile Hamburger Toggle -->
             <span class="md:hidden">
-                <button type="button" @click="mobileNav = !mobileNav" aria-label="Menu navigasi" class="p-1.5 text-slate-500 hover:text-slate-800 rounded-md border border-slate-200">
+                <button type="button" @click="mobileNav = !mobileNav" aria-label="Menu navigasi" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition cursor-pointer">
                     <i data-lucide="menu" class="w-5 h-5" x-show="!mobileNav"></i>
                     <i data-lucide="x" class="w-5 h-5" x-show="mobileNav" x-cloak></i>
                 </button>
@@ -89,7 +89,7 @@
         </div>
 
         <!-- Collapsible Content for Mobile, Persistent for Desktop -->
-        <div :class="mobileNav ? 'flex flex-col' : 'hidden md:flex md:flex-col'" class="flex-1 justify-between overflow-y-auto overflow-x-hidden">
+        <div :class="mobileNav ? 'flex flex-col max-h-[calc(100vh-3.5rem)]' : 'hidden md:flex md:flex-col'" class="flex-1 justify-between overflow-y-auto overflow-x-hidden">
             <!-- Navigation Links -->
             <div class="py-4 space-y-6" :class="sidebarCollapsed ? 'px-2' : 'px-3'">
                 <!-- Posyandu Cadre Section -->
@@ -214,25 +214,25 @@
     </aside>
 
     <!-- Main Content Container -->
-    <main class="flex-1 min-w-0 flex flex-col overflow-y-auto">
+    <main class="flex-1 min-w-0 flex flex-col">
         <!-- Top Utility Header -->
-        <header class="h-16 border-b border-slate-200 bg-white px-6 flex items-center justify-between shrink-0">
-            <div class="flex items-center space-x-3">
-                <h1 class="text-base font-semibold text-slate-900">@yield('page_title', 'Tumbuh Platform')</h1>
+        <header class="min-h-14 sm:min-h-16 border-b border-slate-200 bg-white px-4 sm:px-6 py-2.5 sm:py-0 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">@yield('page_title', 'Tumbuh Platform')</h1>
                 @hasSection('page_badge')
                     @yield('page_badge')
                 @endif
             </div>
-            <div class="flex items-center space-x-3 text-xs text-slate-500">
-                <span class="hidden sm:inline font-mono">{{ now()->translatedFormat('l, d F Y') }}</span>
-                <span class="px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-600">
+            <div class="flex items-center space-x-2 sm:space-x-3 text-xs text-slate-500 shrink-0">
+                <span class="hidden lg:inline font-mono">{{ now()->translatedFormat('l, d F Y') }}</span>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-600">
                     WHO Anthro 2006 Standard
                 </span>
             </div>
         </header>
 
         <!-- Flash Notifications -->
-        <div class="px-6 pt-4">
+        <div class="px-4 sm:px-6 pt-4">
             @if(session('success'))
                 <div class="flex items-center justify-between p-3 mb-4 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
                     <div class="flex items-center space-x-2">
@@ -273,7 +273,7 @@
         </div>
 
         <!-- Page Content View -->
-        <div class="p-6 flex-1">
+        <div class="p-4 sm:p-6 flex-1">
             @yield('content')
         </div>
     </main>

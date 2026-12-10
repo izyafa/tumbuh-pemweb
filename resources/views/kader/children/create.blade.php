@@ -14,7 +14,7 @@
     </div>
 
     <!-- Registration Card -->
-    <div class="bg-white border border-slate-200 rounded-lg shadow-sm p-6">
+    <div class="bg-white border border-slate-200 rounded-lg shadow-sm p-4 sm:p-6">
         <div class="border-b border-slate-100 pb-4 mb-5">
             <h2 class="text-base font-semibold text-slate-900">Formulir Identitas & Riwayat Kelahiran</h2>
             <p class="text-xs text-slate-500 mt-0.5">Lengkapi identitas kependudukan balita untuk inisialisasi Kartu Menuju Sehat (KMS) digital.</p>
@@ -138,11 +138,11 @@
             </div>
 
             <!-- Submit -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
-                <a href="{{ route('kader.children.index') }}" class="px-4 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+            <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3">
+                <a href="{{ route('kader.children.index') }}" class="px-4 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 border border-slate-200 sm:border-transparent text-center transition">
                     Batal
                 </a>
-                <button type="submit" class="px-5 py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition flex items-center space-x-1.5">
+                <button type="submit" class="px-5 py-2.5 sm:py-2 rounded-md bg-lime-600 hover:bg-lime-700 text-white text-xs font-semibold shadow-sm transition flex items-center justify-center space-x-1.5 cursor-pointer">
                     <i data-lucide="check" class="w-4 h-4"></i>
                     <span>Daftarkan Balita</span>
                 </button>
