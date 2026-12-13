@@ -29,7 +29,14 @@ class MeasurementController extends Controller
     {
         $children = Child::orderBy('full_name', 'asc')->get(['id', 'nik', 'full_name', 'gender', 'date_of_birth']);
 
-        return view('kader.measurements.batch', compact('children'));
+        $childOptions = $children->map(fn (Child $ch) => [
+            'id' => $ch->id,
+            'name' => $ch->full_name,
+            'genderLabel' => $ch->gender === 'male' ? 'L' : 'P',
+            'dob' => $ch->date_of_birth->format('d/m/Y'),
+        ])->values();
+
+        return view('kader.measurements.batch', compact('children', 'childOptions'));
     }
 
     /**

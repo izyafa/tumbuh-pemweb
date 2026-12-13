@@ -4,7 +4,12 @@
 @section('page_title', 'Pencatatan Penimbangan Massal')
 
 @section('content')
-<div x-data="batchEntry()" class="space-y-6">
+<div x-data="batchEntry()"
+     @click.window="handleWindowClick($event)"
+     @scroll.window.passive="closeChildPanel()"
+     @resize.window="closeChildPanel()"
+     @keydown.escape.window="closeChildPanel()"
+     class="space-y-6">
 
     <!-- Information Header -->
     <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
@@ -68,18 +73,36 @@
                                 <!-- Child Selector -->
                                 <td class="col-span-2 lg:table-cell py-0 lg:py-2 px-0 lg:px-2">
                                     <label class="block lg:hidden text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Pilih Balita *</label>
-                                    <select :name="'measurements[' + index + '][child_id]'" 
-                                            x-model="row.child_id"
-                                            @change="calculateRow(index)"
-                                            required
-                                            class="w-full py-2 lg:py-1.5 px-2 text-xs rounded border border-slate-300 bg-white text-slate-800 focus:border-lime-600 focus:ring-1 focus:ring-lime-600">
-                                        <option value="">-- Pilih Nama Balita --</option>
-                                        @foreach($children as $ch)
-                                            <option value="{{ $ch->id }}">
-                                                {{ $ch->full_name }} ({{ $ch->gender === 'male' ? 'L' : 'P' }} • {{ $ch->date_of_birth->format('d/m/Y') }})
-                                            </option>
-                                        @endforeach
-                                    </select>
+
+                                    {{-- Native select tersembunyi: tetap menjadi sumber nilai untuk submit + validasi required --}}
+                                    <div class="sr-only">
+                                        <select :name="'measurements[' + index + '][child_id]'"
+                                                x-model="row.child_id"
+                                                required
+                                                tabindex="-1"
+                                                aria-hidden="true">
+                                            <option value="">-- Pilih Nama Balita --</option>
+                                            @foreach($children as $ch)
+                                                <option value="{{ $ch->id }}">{{ $ch->full_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    {{-- Trigger combobox custom (tinggi daftar dibatasi) --}}
+                                    <button type="button"
+                                            data-child-trigger
+                                            @click="toggleChildPanel(row.id, $event)"
+                                            :aria-expanded="openRowId === row.id"
+                                            aria-haspopup="listbox"
+                                            class="w-full flex items-center justify-between gap-2 py-2 lg:py-1.5 px-2 text-xs rounded border border-slate-300 bg-white text-left focus:outline-none focus:border-lime-600 focus:ring-1 focus:ring-lime-600 transition cursor-pointer">
+                                        <span class="truncate"
+                                              :class="row.child_id ? 'text-slate-800 font-medium' : 'text-slate-400'"
+                                              x-text="row.child_id ? childName(row.child_id) : 'Pilih Nama Balita'"></span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-slate-400">
+                                            <path d="m7 15 5 5 5-5"></path>
+                                            <path d="m7 9 5-5 5 5"></path>
+                                        </svg>
+                                    </button>
                                 </td>
 
                                 <!-- Weight (BB) -->
@@ -245,6 +268,35 @@
         </div>
     </form>
 
+    <!-- Panel daftar balita (dipakai bersama, posisi fixed agar tak terpotong container) -->
+    <div x-show="openRowId !== null"
+         x-cloak
+         x-ref="childPanel"
+         data-child-panel
+         tabindex="0"
+         role="listbox"
+         aria-label="Daftar balita"
+         :style="panelStyle"
+         @keydown="handlePanelKeydown($event)"
+         class="bg-white border border-slate-200 rounded-md shadow-xl max-h-56 overflow-y-auto py-1 focus:outline-none">
+        <template x-for="(child, cIndex) in children" :key="child.id">
+            <button type="button"
+                    role="option"
+                    :aria-selected="String(child.id) === String(currentRowChildId()) ? 'true' : 'false'"
+                    :data-active="activeIndex === cIndex ? 'true' : 'false'"
+                    @click="selectChild(child.id)"
+                    @mouseenter="activeIndex = cIndex"
+                    class="w-full text-left px-3 py-1.5 text-xs flex items-center justify-between gap-3 transition-colors"
+                    :class="activeIndex === cIndex ? 'bg-lime-50 text-lime-900' : 'text-slate-700 hover:bg-slate-50'">
+                <span class="truncate font-medium" x-text="child.name"></span>
+                <span class="shrink-0 text-[10px] text-slate-400 font-mono" x-text="child.genderLabel + ' • ' + child.dob"></span>
+            </button>
+        </template>
+        <template x-if="children.length === 0">
+            <div class="px-3 py-4 text-center text-xs text-slate-400">Belum ada data balita.</div>
+        </template>
+    </div>
+
 </div>
 
 @push('scripts')
@@ -252,12 +304,21 @@
     function batchEntry() {
         return {
             measurementDate: '{{ now()->toDateString() }}',
+            children: @json($childOptions),
             rows: [
                 { id: 1, child_id: '', weight: '', height: '', head_circum: '', arm_circum: '', notes: '', preview: null, loading: false },
                 { id: 2, child_id: '', weight: '', height: '', head_circum: '', arm_circum: '', notes: '', preview: null, loading: false },
                 { id: 3, child_id: '', weight: '', height: '', head_circum: '', arm_circum: '', notes: '', preview: null, loading: false }
             ],
             nextId: 4,
+
+            // State dropdown pilih balita (dipakai bersama antar baris)
+            openRowId: null,
+            panelStyle: '',
+            activeIndex: 0,
+            typeBuffer: '',
+            typeTimer: null,
+            lastTriggerEl: null,
 
             addRow() {
                 this.rows.push({
@@ -290,6 +351,149 @@
                             window.lucide.createIcons();
                         }
                     });
+                }
+            },
+
+            childName(id) {
+                const child = this.children.find(c => String(c.id) === String(id));
+                return child ? child.name : '';
+            },
+
+            currentRowChildId() {
+                const row = this.rows.find(r => r.id === this.openRowId);
+                return row ? row.child_id : '';
+            },
+
+            toggleChildPanel(rowId, event) {
+                if (this.openRowId === rowId) {
+                    this.closeChildPanel();
+                } else {
+                    this.openChildPanel(rowId, event);
+                }
+            },
+
+            openChildPanel(rowId, event) {
+                const trigger = event.currentTarget;
+                this.lastTriggerEl = trigger;
+                this.openRowId = rowId;
+                this.typeBuffer = '';
+
+                const rect = trigger.getBoundingClientRect();
+                const width = Math.min(360, Math.max(rect.width, 280));
+                const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+
+                const maxHeight = 224;
+                const spaceBelow = window.innerHeight - rect.bottom;
+                const openUp = spaceBelow < maxHeight && rect.top > spaceBelow;
+
+                let style = `position:fixed;left:${left}px;width:${width}px;z-index:60;`;
+                style += openUp
+                    ? `bottom:${window.innerHeight - rect.top + 4}px;`
+                    : `top:${rect.bottom + 4}px;`;
+                this.panelStyle = style;
+
+                const row = this.rows.find(r => r.id === rowId);
+                const idx = row ? this.children.findIndex(c => String(c.id) === String(row.child_id)) : -1;
+                this.activeIndex = idx >= 0 ? idx : 0;
+
+                this.$nextTick(() => {
+                    this.$refs.childPanel?.focus();
+                    this.scrollActiveIntoView();
+                });
+            },
+
+            closeChildPanel(refocus = false) {
+                if (this.openRowId === null) {
+                    return;
+                }
+                this.openRowId = null;
+                this.typeBuffer = '';
+                this.activeIndex = 0;
+                if (refocus && this.lastTriggerEl) {
+                    this.lastTriggerEl.focus();
+                }
+            },
+
+            handleWindowClick(event) {
+                if (this.openRowId === null) {
+                    return;
+                }
+                if (event.target.closest('[data-child-panel]') || event.target.closest('[data-child-trigger]')) {
+                    return;
+                }
+                this.closeChildPanel();
+            },
+
+            moveActive(delta) {
+                const len = this.children.length;
+                if (!len) {
+                    return;
+                }
+                this.activeIndex = (this.activeIndex + delta + len) % len;
+                this.scrollActiveIntoView();
+            },
+
+            scrollActiveIntoView() {
+                this.$nextTick(() => {
+                    const panel = this.$refs.childPanel;
+                    if (!panel) {
+                        return;
+                    }
+                    const el = panel.querySelector('[data-active="true"]');
+                    if (!el) {
+                        return;
+                    }
+                    const viewTop = panel.scrollTop;
+                    const viewBottom = viewTop + panel.clientHeight;
+                    const elTop = el.offsetTop;
+                    const elBottom = elTop + el.offsetHeight;
+                    if (elTop < viewTop) {
+                        panel.scrollTop = elTop;
+                    } else if (elBottom > viewBottom) {
+                        panel.scrollTop = elBottom - panel.clientHeight;
+                    }
+                });
+            },
+
+            selectActive() {
+                const child = this.children[this.activeIndex];
+                if (child) {
+                    this.selectChild(child.id);
+                }
+            },
+
+            selectChild(id) {
+                const row = this.rows.find(r => r.id === this.openRowId);
+                if (row) {
+                    row.child_id = id;
+                    this.calculateRow(this.rows.indexOf(row));
+                }
+                this.closeChildPanel();
+            },
+
+            handlePanelKeydown(event) {
+                if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    this.moveActive(1);
+                } else if (event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    this.moveActive(-1);
+                } else if (event.key === 'Enter') {
+                    event.preventDefault();
+                    this.selectActive();
+                } else if (event.key === 'Escape') {
+                    event.preventDefault();
+                    this.closeChildPanel(true);
+                } else if (event.key.length === 1 && /[\w\s-]/.test(event.key)) {
+                    event.preventDefault();
+                    this.typeBuffer += event.key.toLowerCase();
+                    clearTimeout(this.typeTimer);
+                    this.typeTimer = setTimeout(() => { this.typeBuffer = ''; }, 600);
+                    const match = this.children.findIndex(c => c.name.toLowerCase().startsWith(this.typeBuffer));
+                    if (match >= 0) {
+                        this.activeIndex = match;
+                        this.scrollActiveIntoView();
+                    }
                 }
             },
 

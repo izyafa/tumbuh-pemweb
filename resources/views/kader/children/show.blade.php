@@ -6,6 +6,16 @@
 @section('content')
 <div class="space-y-6" x-data="kmsPage()">
 
+    <!-- Breadcrumb & Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 min-w-0">
+        <a href="{{ route('kader.children.index') }}" class="hover:text-lime-700 transition flex items-center space-x-1 font-medium shrink-0">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Kembali ke Data Balita</span>
+        </a>
+        <span class="text-slate-300 shrink-0">/</span>
+        <span class="text-slate-700 font-semibold truncate max-w-[160px] sm:max-w-xs">{{ $child->full_name }}</span>
+    </nav>
+
     <!-- 1. Profile Header & Structured Metadata Card -->
     <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs">
         

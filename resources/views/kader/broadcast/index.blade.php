@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Broadcast Pengingat Posyandu via WhatsApp')
-@section('page_title', 'Siaran Pengingat Hari Posyandu')
+@section('page_title', 'Siaran Pengingat Posyandu')
 
 @section('content')
 <div class="space-y-6" x-data="broadcastManager()">

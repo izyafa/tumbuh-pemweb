@@ -515,7 +515,7 @@ class TumbuhApplicationTest extends TestCase
 
         $response = $this->actingAs($kader)->get(route('kader.broadcast.index'));
         $response->assertStatus(200);
-        $response->assertSee('Siaran Pengingat Hari Posyandu');
+        $response->assertSee('Siaran Pengingat Posyandu');
         $response->assertSee('Bagikan Pengumuman Grup');
         $response->assertSee('Daftar Kirim Pesan ke Orang Tua Balita');
         $response->assertDontSee('Salin Nomor HP');
