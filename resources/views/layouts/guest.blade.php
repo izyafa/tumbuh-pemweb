@@ -39,17 +39,17 @@
                     </a>
 
                     <a href="{{ route('parent.menu-gizi', $child->public_token) }}"
-                       class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition shadow-2xs {{ request()->routeIs('parent.menu-gizi') ? 'bg-lime-700 text-white shadow-xs' : 'bg-lime-600 hover:bg-lime-700 text-white' }}">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                       class="flex items-center space-x-1.5 font-medium transition px-2.5 py-1.5 rounded-md {{ request()->routeIs('parent.menu-gizi') ? 'text-lime-800 font-bold bg-lime-50/80 border border-lime-200' : 'text-slate-600 hover:text-lime-700' }}">
+                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
                         <span>Racik Menu</span>
                     </a>
 
-                    <a href="{{ route('kalkulator.index') }}" class="text-slate-600 hover:text-lime-700 font-medium flex items-center space-x-1.5 px-2 py-1.5 rounded-md {{ request()->routeIs('kalkulator.*') ? 'text-lime-700 font-bold' : '' }}">
+                    <a href="{{ route('kalkulator.index') }}" class="flex items-center space-x-1.5 font-medium transition px-2.5 py-1.5 rounded-md {{ request()->routeIs('kalkulator.*') ? 'text-lime-800 font-bold bg-lime-50/80 border border-lime-200' : 'text-slate-600 hover:text-lime-700' }}">
                         <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
                         <span>Kalkulator</span>
                     </a>
 
-                    <a href="{{ route('edukasi.index') }}" class="text-slate-600 hover:text-lime-700 font-medium flex items-center space-x-1.5 px-2 py-1.5 rounded-md {{ request()->routeIs('edukasi.*') ? 'text-lime-700 font-bold' : '' }}">
+                    <a href="{{ route('edukasi.index') }}" class="flex items-center space-x-1.5 font-medium transition px-2.5 py-1.5 rounded-md {{ request()->routeIs('edukasi.*') ? 'text-lime-800 font-bold bg-lime-50/80 border border-lime-200' : 'text-slate-600 hover:text-lime-700' }}">
                         <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                         <span>Edukasi</span>
                     </a>
@@ -82,8 +82,8 @@
                 <div class="flex sm:hidden items-center space-x-2 text-xs">
                     @if(isset($child) && isset($child->public_token))
                         <a href="{{ route('parent.menu-gizi', $child->public_token) }}"
-                           class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition shadow-2xs {{ request()->routeIs('parent.menu-gizi') ? 'bg-lime-700 text-white' : 'bg-lime-600 hover:bg-lime-700 text-white' }}">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            class="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-md text-xs font-bold transition shadow-2xs {{ request()->routeIs('parent.menu-gizi') ? 'bg-lime-700 text-white' : 'bg-lime-600 hover:bg-lime-700 text-white' }}">
+                            <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
                             <span>Racik Menu</span>
                         </a>
                     @elseif(Auth::check())
@@ -123,7 +123,7 @@
                     </a>
                     <a href="{{ route('parent.menu-gizi', $child->public_token) }}"
                        class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold transition {{ request()->routeIs('parent.menu-gizi') ? 'bg-lime-50 text-lime-800 border border-lime-200' : 'text-slate-700 hover:bg-slate-50' }}">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-lime-700"></i>
+                        <i data-lucide="utensils" class="w-4 h-4 text-lime-700"></i>
                         <span>Racik Menu Gizi AI</span>
                     </a>
                     <a href="{{ route('kalkulator.index') }}"

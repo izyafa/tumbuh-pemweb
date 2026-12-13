@@ -29,6 +29,8 @@ class ParentPortalController extends Controller
             $q->orderBy('administered_date', 'asc');
         }])->where('public_token', $token)->firstOrFail();
 
+        session(['parent_public_token' => $child->public_token]);
+
         $latestMeasurement = $child->latestMeasurement;
         $latestConsultation = $child->aiConsultations->first();
 
@@ -115,6 +117,8 @@ class ParentPortalController extends Controller
         $child = Child::with(['latestMeasurement', 'aiConsultations' => function ($q) {
             $q->orderBy('created_at', 'desc');
         }])->where('public_token', $token)->firstOrFail();
+
+        session(['parent_public_token' => $child->public_token]);
 
         $latestMeasurement = $child->latestMeasurement;
         $latestConsultation = $child->aiConsultations->first();
